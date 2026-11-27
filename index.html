@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مغامرو أولى لغات ٢٠٢٦" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>مغامرو الصف الأول الابتدائي لغات - منهج ٢٠٢٦ (الترم الأول)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+    :root {
+      --primary: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      font-family: 'Cairo', Tahoma, sans-serif;
+      background: linear-gradient(180deg, #7dd3fc 0%, #fef9c3 55%, #bbf7d0 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 540px; margin: 0 auto; min-height: 100vh;
+      display: flex; flex-direction: column; position: relative;
+      padding: env(safe-area-inset-top, 8px) 12px env(safe-area-inset-bottom, 20px);
+    }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-radius: 22px; padding: 8px 14px; margin-bottom: 10px;
+      box-shadow: 0 6px 0 rgba(2,132,199,0.22);
+    }
+    .badge-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: #fef3c7; border: 2px solid #f59e0b;
+      padding: 4px 12px; border-radius: 999px; font-weight: 900; font-size: 15px; color: #92400e;
+    }
+    .ai-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #dcfce7; border: 2px solid #10b981; color: #065f46;
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    }
+    .voice-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #e0f2fe; border: 2px solid #0284c7; color: #0369a1;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    }
+    .voice-pill.speaking {
+      background: #fef08a; border-color: #eab308; color: #854d0e;
+      animation: pulseBadge 1s infinite alternate;
+    }
+    @keyframes pulseBadge {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+    .btn-3d {
+      border: none; border-radius: 20px; padding: 11px 16px;
+      font-family: inherit; font-weight: 900; font-size: 15px; cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(4px); box-shadow: none !important; }
+    .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-blue { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; box-shadow: 0 5px 0 #0369a1; }
+    .btn-amber { background: linear-gradient(180deg, #fbbf24, #d97706); color: #fff; box-shadow: 0 5px 0 #b45309; }
+    .btn-green { background: linear-gradient(180deg, #34d399, #059669); color: #fff; box-shadow: 0 5px 0 #047857; }
+    .btn-pink { background: linear-gradient(180deg, #f472b6, #db2777); color: #fff; box-shadow: 0 5px 0 #9d174d; }
+    .btn-ghost { background: #f1f5f9; color: #334155; box-shadow: 0 4px 0 #cbd5e1; padding: 8px 12px; font-size: 14px; }
+
+    .screen { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #f59e0b 100%);
+      border-radius: 28px; padding: 16px; color: #fff; text-align: center;
+      box-shadow: 0 8px 0 #0369a1;
+    }
+    .hero-card h1 { margin: 4px 0; font-size: 23px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+    .hero-card p { margin: 0; font-size: 14px; font-weight: 800; }
+
+    .profile-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border-radius: 24px; padding: 10px 14px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.08);
+    }
+    .avatar-preview {
+      width: 58px; height: 58px; border-radius: 50%; border: 3px solid #f59e0b;
+      background: #e0f2fe; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;
+    }
+    .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .subjects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .subject-card {
+      background: #fff; border-radius: 24px; padding: 14px 10px; text-align: center;
+      box-shadow: 0 6px 0 rgba(15,23,42,0.1); border: 3px solid #e2e8f0; cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .subject-card:active { transform: scale(0.97); }
+    .subject-icon {
+      width: 54px; height: 54px; margin: 0 auto 8px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff;
+    }
+    .subject-title { font-weight: 900; font-size: 16px; color: #0f172a; }
+    .subject-sub { font-size: 12px; font-weight: 700; color: #64748b; margin-top: 2px; }
+
+    .lessons-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding-bottom: 24px; }
+    .lesson-card {
+      background: #fff; border-radius: 24px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 6px 0 rgba(2,132,199,0.16); border: 2px solid #e0f2fe; cursor: pointer;
+    }
+    .lesson-card:active { transform: scale(0.98); }
+    .lesson-icon {
+      width: 54px; height: 54px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0; color: #fff;
+    }
+    .lesson-info { flex: 1; text-align: right; }
+    .lesson-title { font-weight: 900; font-size: 16px; color: #0f172a; margin-bottom: 2px; }
+    .lesson-sub { font-size: 12px; color: #475569; font-weight: 700; }
+
+    .canvas-box {
+      background: #fff; border-radius: 26px; padding: 8px;
+      box-shadow: 0 8px 0 rgba(15,23,42,0.12); border: 3px solid #0284c7;
+    }
+    canvas { width: 100%; height: auto; display: block; border-radius: 20px; touch-action: manipulation; }
+
+    .story-bubble {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px solid #f59e0b; border-radius: 24px;
+      padding: 15px 16px; font-size: 17px; font-weight: 800; line-height: 1.8; color: #78350f;
+      box-shadow: 0 5px 0 #fde68a;
+    }
+    .story-header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .story-speaker {
+      display: inline-block; background: #0284c7; color: #fff;
+      font-size: 13px; font-weight: 900; padding: 3px 12px; border-radius: 999px;
+    }
+
+    .question-banner {
+      background: #fff; border-radius: 24px; padding: 14px; text-align: center;
+      border: 3px solid #f59e0b; box-shadow: 0 5px 0 rgba(245,158,11,0.25);
+    }
+    .q-type-badge {
+      display: inline-block; background: #e0f2fe; color: #0369a1;
+      font-size: 12px; font-weight: 900; padding: 3px 12px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .question-text { font-size: 19px; font-weight: 900; color: #0f172a; margin: 4px 0; line-height: 1.55; }
+
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .opt-card {
+      background: #fff; border: 3px solid #cbd5e1; border-radius: 20px; padding: 14px 16px;
+      font-size: 18px; font-weight: 900; color: #0f172a; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 5px 0 #cbd5e1; transition: transform 0.1s;
+    }
+    .opt-card:active { transform: translateY(3px); box-shadow: none; }
+    .opt-card.correct { background: #d1fae5; border-color: #10b981; color: #065f46; box-shadow: 0 5px 0 #10b981; }
+    .opt-card.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; box-shadow: 0 5px 0 #ef4444; }
+
+    .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tf-btn {
+      border-radius: 24px; padding: 20px 12px; font-size: 20px; font-weight: 900;
+      border: 3px solid; cursor: pointer; text-align: center;
+    }
+    .tf-yes { background: #ecfdf5; border-color: #10b981; color: #065f46; box-shadow: 0 6px 0 #10b981; }
+    .tf-no { background: #fef2f2; border-color: #ef4444; color: #991b1b; box-shadow: 0 6px 0 #ef4444; }
+
+    .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      background: #fff; border: 3px solid #94a3b8; border-radius: 18px; padding: 12px 10px;
+      font-size: 15px; font-weight: 900; text-align: center; cursor: pointer;
+      box-shadow: 0 4px 0 #94a3b8;
+    }
+    .match-item.selected { background: #fef3c7; border-color: #f59e0b; box-shadow: 0 4px 0 #f59e0b; }
+    .match-item.matched { background: #d1fae5; border-color: #10b981; color: #065f46; opacity: 0.75; pointer-events: none; }
+
+    .order-slots {
+      min-height: 58px; background: #f8fafc; border: 3px dashed #0284c7; border-radius: 20px;
+      padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    }
+    .word-bank {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px;
+    }
+    .word-chip {
+      background: #fff; border: 3px solid #f59e0b; border-radius: 16px; padding: 10px 16px;
+      font-size: 18px; font-weight: 900; color: #92400e; cursor: pointer;
+      box-shadow: 0 4px 0 #f59e0b;
+    }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+
+    .feedback-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 12px 22px; border-radius: 999px;
+      font-weight: 800; font-size: 15px; z-index: 999; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      max-width: 92%; text-align: center;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 900;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 26px; padding: 20px; width: 100%; max-width: 440px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 12px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 12px; border-radius: 14px; border: 2px solid #cbd5e1;
+      font-family: inherit; font-size: 16px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="top-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn-3d btn-ghost" id="btnBack" onclick="handleBack()" style="display:none;">🔙 رجوع</button>
+      <span style="font-weight:900;font-size:15px;color:#0284c7;">مغامرو أولى لغات ٢٠٢٦ 🚀</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div class="badge-pill">⭐ <span id="coinsCount">0</span></div>
+      <button class="btn-3d btn-ghost" onclick="openModal('aiModal')" title="حالة الذكاء الاصطناعي">🤖</button>
+      <button class="btn-3d btn-ghost" onclick="openParentGate()" title="ولي الأمر">👨‍👩‍👧</button>
+    </div>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="homeScreen" class="screen active">
+    <div class="hero-card">
+      <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:12px;font-weight:900;background:rgba(255,255,255,0.25);padding:3px 12px;border-radius:999px;">مناهج ٢٠٢٦ • أولى ابتدائي لغات (الترم الأول)</span>
+        <span class="ai-pill" id="aiStatusBadge">⚡ ذكاء اصطناعي تلقائي</span>
+      </div>
+      <h1>رحلة الأبطال في عالم المعرفة</h1>
+      <p>حكايات بصوتِ طفلٍ مرح + ٢٢ سؤالاً منهجياً متنوعاً لا يتكرر</p>
+    </div>
+
+    <div class="profile-strip">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="avatar-preview" id="homeAvatar">🧒</div>
+        <div>
+          <div style="font-weight:900;font-size:17px;" id="heroNameDisplay">البطل الشجاع</div>
+          <div style="font-size:12px;color:#64748b;font-weight:700;">أضف صورة طفلك ليصبح بطل الحكاية</div>
+        </div>
+      </div>
+      <button class="btn-3d btn-amber" style="padding:8px 14px;font-size:14px;" onclick="openModal('profileModal')">📸 صورتي</button>
+    </div>
+
+    <div style="font-weight:900;font-size:17px;color:#0f172a;padding:0 4px;">🎒 اختر المادة الدراسية (مناهج ٢٠٢٦):</div>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+  </div>
+
+  <!-- شاشة دروس المادة -->
+  <div id="lessonsScreen" class="screen">
+    <div style="background:#fff;border-radius:22px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 rgba(0,0,0,0.06);">
+      <div id="subHeaderIcon" style="width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;"></div>
+      <div>
+        <div id="subHeaderTitle" style="font-weight:900;font-size:18px;"></div>
+        <div id="subHeaderDesc" style="font-size:12px;font-weight:700;color:#64748b;"></div>
+      </div>
+    </div>
+    <div style="font-weight:900;font-size:16px;padding:0 4px;">📚 وحدات ودروس الفصل الدراسي الأول ٢٠٢٦:</div>
+    <div class="lessons-grid" id="lessonsList"></div>
+  </div>
+
+  <!-- شاشة المسرح القصصي المشوّق بصوت طفل -->
+  <div id="storyScreen" class="screen">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h2 id="storyLessonTitle" style="margin:0;font-size:16px;font-weight:900;color:#0369a1;"></h2>
+      <button class="btn-3d btn-blue" style="padding:8px 14px;font-size:14px;" onclick="speakCurrentScene()">🧒 استمع بصوت الطفل</button>
+    </div>
+
+    <div class="canvas-box">
+      <canvas id="storyCanvas" width="460" height="225"></canvas>
+    </div>
+
+    <div class="story-bubble">
+      <div class="story-header-row">
+        <div class="story-speaker">🧒 الصديقُ الصغيرُ يروي لك المغامرة</div>
+        <span class="voice-pill" id="voiceIndicator">🔈 جاهز للقراءة</span>
+      </div>
+      <div id="storyBubbleText"></div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:space-between;">
+      <button class="btn-3d btn-ghost" id="btnPrevScene" onclick="changeScene(-1)">➡️ المشهد السابق</button>
+      <div style="align-self:center;font-weight:900;color:#475569;font-size:16px;" id="sceneCounter">1 / 3</div>
+      <button class="btn-3d btn-blue" id="btnNextScene" onclick="changeScene(1)">المشهد التالي ⬅️</button>
+    </div>
+
+    <button class="btn-3d btn-green" style="width:100%;font-size:18px;padding:15px;" onclick="startGame()">🚀 هيا نبدأ التحدي (٢٢ سؤالاً منهجياً لا يتكرر)</button>
+  </div>
+
+  <!-- شاشة التحدي والأسئلة المتنوعة -->
+  <div id="gameScreen" class="screen">
+    <div class="question-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#64748b;gap:6px;flex-wrap:wrap;">
+        <span id="gameLessonBadge">الدرس</span>
+        <span id="gameProgressBadge">السؤال 1 من 22</span>
+        <button class="btn-3d btn-amber" style="padding:5px 12px;font-size:13px;" onclick="speakQuestion()">🧒 اقرأ السؤال</button>
+      </div>
+      <div class="q-type-badge" id="qTypeBadge">نوع التحدي</div>
+      <div class="question-text" id="questionText">...</div>
+    </div>
+
+    <div id="interactiveStage"></div>
+  </div>
+</div>
+
+<div class="feedback-toast" id="toast"></div>
+
+<!-- نافذة صورة واسم الطفل -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal-card">
+    <h3 style="margin:0;font-weight:900;">📸 بطاقة البطل المغامر</h3>
+    <input type="text" id="inputHeroName" placeholder="اكتب اسم الطفل هنا (مثال: مالك / فريدة)" />
+    <div style="display:flex;gap:8px;">
+      <button class="btn-3d btn-blue" style="flex:1;" onclick="setGender('boy')">👦 بطل</button>
+      <button class="btn-3d btn-pink" style="flex:1;" onclick="setGender('girl')">👧 بطلة</button>
+    </div>
+    <label class="btn-3d btn-amber" style="cursor:pointer;">
+      📷 اختر صورة الطفل من الهاتف
+      <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+    </label>
+    <button class="btn-3d btn-green" onclick="saveProfile()">✅ حفظ البيانات</button>
+  </div>
+</div>
+
+<!-- نافذة الذكاء الاصطناعي -->
+<div class="modal-backdrop" id="aiModal">
+  <div class="modal-card">
+    <h3 style="margin:0;font-weight:900;">🤖 الربط التلقائي بالذكاء الاصطناعي</h3>
+    <p style="margin:0;font-size:13px;color:#334155;font-weight:700;line-height:1.6;">
+      اللعبة متصلة تلقائياً بمحرك الترتيب الذكي المانع للتكرار وبنك الأسئلة المنهجية الشامل (٢٢ سؤالاً منهجياً متنوعاً لكل درس)، ويمكنك أيضاً إضافة مفتاح Gemini API مخصص لتوليد أسئلة إضافية فورية عند توفر الإنترنت.
+    </p>
+    <input type="password" id="inputApiKey" placeholder="مفتاح Gemini API اختياري (لتوليد أسئلة إضافية)..." />
+    <div style="display:flex;gap:8px;">
+      <button class="btn-3d btn-green" style="flex:1;" onclick="saveApiKey()">حفظ وإغلاق</button>
+      <button class="btn-3d btn-ghost" onclick="closeModal('aiModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة ولي الأمر -->
+<div class="modal-backdrop" id="parentModal">
+  <div class="modal-card">
+    <h3 style="margin:0;font-weight:900;">👨‍👩‍👧 تقرير متابعة ولي الأمر (مناهج ٢٠٢٦)</h3>
+    <div id="parentStats" style="font-size:13px;font-weight:700;line-height:1.75;background:#f8fafc;padding:12px;border-radius:16px;max-height:320px;overflow-y:auto;"></div>
+    <button class="btn-3d btn-blue" onclick="closeModal('parentModal')">إغلاق التقرير</button>
+  </div>
+</div>
+
+<script>
+// خلط عشوائي آمن دون تغيير المصفوفة الأصلية
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const RAW_CURRICULUM = [
+  {
+    id: 'english_2026',
+    title: 'English (منهج ٢٠٢٦ الجديد)',
+    sub: 'Welcome to My School, Colors, Family & Animals',
+    color: '#0284c7',
+    icon: '🇬🇧',
+    lessons: [
+      {
+        id: 'en_u1_school',
+        title: 'Unit 1: Welcome to My School (أهلاً بمدرستي)',
+        sub: 'التحية، التعريف بالنفس، وأدوات الفصل المدرسي',
+        icon: '🏫',
+        scenes: [
+          { text: 'أَهْلًا بِكَ يَا صَدِيقِي البَطَل! أَنَا صَدِيقُكَ الصَّغِيرُ أُحِبُّ المَدْرَسَةَ كَثِيرًا! عِنْدَمَا نُقَابِلُ أَصْدِقَاءَنَا فِي الصَّبَاحِ نَقُولُ بِحَمَاسٍ: Hello! وَعِنْدَمَا نَسْأَلُ عَنِ الاسْمِ نَقُولُ: What is your name? فَنُجِيبُ بِسُرُورٍ: I am...' },
+          { text: 'انْظُرْ مَعِي إِلَى حَقِيبَتِي الجَمِيلَةِ! فِيهَا كِتَابٌ Book، وَقَلَمٌ رَصَاصٌ Pencil، وَمِسْطَرَةٌ Ruler، وَمِمْحَاةٌ Eraser! وَهَلْ تَعْلَمُ لِمَاذَا نَقُولُ an eraser؟ لِأَنَّ كَلِمَةَ eraser تَبْدَأُ بِحَرْفٍ مُتَحَرِّكٍ يَجْعَلُ نُطْقَهَا سَهْلًا وَسَرِيعًا!' },
+          { text: 'وَلَوْ أَشَرْنَا إِلَى شَيْءٍ وَاحِدٍ قَرِيبٍ نَقُولُ: This is a pen، وَلَوْ كَانَتْ أَشْيَاءَ كَثِيرَةً قَرِيبَةً نَقُولُ: These are books! هَيَّا بِنَا نَلْعَبْ وَنَكْتَشِفْ كُنُوزَ الوَحْدَةِ الأُولَى!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'عِنْدَمَا تَسْأَلُ صَدِيقَكَ الجَدِيدَ "مَا اسْمُكَ؟" بِاللُّغَةِ الإِنْجِلِيزِيَّةِ تَقُولُ:', opts: ['What is your name?', 'How old are you?', 'Goodbye!'], ans: 0, hint: 'لِلسُّؤَالِ عَنِ الاسْمِ نَقُولُ: What is your name?' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَسْتَخْدِمُ (an) قَبْلَ كَلِمَةِ (eraser) لِأَنَّهَا تَبْدَأُ بِحَرْفٍ مُتَحَرِّكٍ (e).', ans: true, hint: 'أَحْسَنْتَ! الحُرُوفُ المُتَحَرِّكَةُ (a, e, i, o, u) تَأْخُذُ قَبْلَهَا an.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ مَعْنَى كَلِمَةِ "مِسْطَرَة" بِاللُّغَةِ الإِنْجِلِيزِيَّةِ:', opts: ['Ruler', 'Pencil', 'Board'], ans: 0, hint: 'المِسْطَرَةُ تَعْنِي Ruler.' },
+          { type: 'match', q: 'صِلْ كُلَّ كَلِمَةٍ إِنْجِلِيزِيَّةٍ بِمَعْنَاهَا الصَّحِيحِ فِي حَقِيبَتِكَ:', pairs: [['Book', 'كِتَابٌ 📘'], ['Pencil', 'قَلَمُ رَصَاصٍ ✏️'], ['Bag', 'حَقِيبَةٌ 🎒']], hint: 'Book كِتَابٌ، Pencil قَلَمُ رَصَاصٍ، Bag حَقِيبَةٌ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً صَحِيحَةً تُعَرِّفُ فِيهَا بِنَفْسِكَ:', words: ['I', 'am', 'six.'], answer: 'I am six.', hint: 'نَبْدَأُ بِالضَّمِيرِ I ثُمَّ am ثُمَّ العُمُرِ six.' },
+          { type: 'mcq', q: 'أَكْمِلِ الجُمْلَةَ الصَّحِيحَةَ لِلْإِشَارَةِ إِلَى المُفْرَدِ: This ...... my classroom.', opts: ['is', 'are', 'am'], ans: 0, hint: 'كَلِمَةُ This لِلْمُفْرَدِ وَتَأْخُذُ دَائِمًا is.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (These are) نُشِيرُ بِهَا إِلَى الجَمْعِ القَرِيبِ مِثْلَ: These are pencils.', ans: true, hint: 'نَعَمْ، These are تُسْتَخْدَمُ لِلْجَمْعِ القَرِيبِ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَبْدَأُ بِصَوْتِ حَرْفِ (P) القَوِيِّ:', opts: ['Pen 🖊️', 'Bag 🎒', 'Book 📘'], ans: 0, hint: 'كَلِمَةُ Pen تَبْدَأُ بِحَرْفِ P.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُشِيرَ إِلَى كِتَابِكَ الجَدِيدِ:', words: ['This', 'is', 'my', 'book.'], answer: 'This is my book.', hint: 'التَّرْتِيبُ الصَّحِيحُ: This is my book.' },
+          { type: 'mcq', q: 'مَاذَا تَقُولُ لِمُعَلِّمِكَ وَأَصْدِقَائِكَ عِنْدَ المُغَادَرَةِ وَالوَدَاعِ؟', opts: ['Goodbye!', 'Hello!', 'Thank you'], ans: 0, hint: 'عِنْدَ الوَدَاعِ نَقُولُ: Goodbye!' },
+          { type: 'mcq', q: 'إِذَا أَرَدْتَ أَنْ تَطْلُبَ قَلَمًا مِنَ المِقْلَمَةِ، مَا الكَلِمَةُ الصَّحِيحَةُ؟', opts: ['Pencil', 'Eraser', 'Ruler'], ans: 0, hint: 'قَلَمُ الرَّصَاصِ هُوَ Pencil.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَقُولُ (a book) لِأَنَّ كَلِمَةَ book تَبْدَأُ بِحَرْفٍ سَاكِنٍ (b).', ans: true, hint: 'صَحِيحٌ! الحُرُوفُ السَّاكِنَةُ تَأْخُذُ قَبْلَهَا a.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَعْنِي "مِمْحَاة" (أَسْتِيكَة):', opts: ['Eraser', 'Book', 'Pen'], ans: 0, hint: 'المِمْحَاةُ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ هِيَ Eraser.' },
+          { type: 'match', q: 'صِلْ كُلَّ جُمْلَةٍ بِاسْتِخْدَامِهَا الصَّحِيحِ فِي الفَصْلِ:', pairs: [['Hello!', 'تَحِيَّةُ اللِّقَاءِ'], ['Goodbye!', 'تَحِيَّةُ الوَدَاعِ'], ['This is a bag.', 'الإِشَارَةُ إِلَى حَقِيبَةٍ وَاحِدَةٍ']], hint: 'Hello لِلِّقَاءِ، Goodbye لِلْوَدَاعِ، و This is لِلْمُفْرَدِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتَكُونَ سُؤَالًا عَنِ الاسْمِ:', words: ['What', 'is', 'your', 'name?'], answer: 'What is your name?', hint: 'السُّؤَالُ الصَّحِيحُ: What is your name?' },
+          { type: 'mcq', q: 'أَكْمِلْ: These ...... my pencils.', opts: ['are', 'is', 'am'], ans: 0, hint: 'كَلِمَةُ These لِلْجَمْعِ فَتَأْخُذُ are.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (Book) تَبْدَأُ بِحَرْفٍ مُتَحَرِّكٍ.', ans: false, hint: 'خَطَأَ! حَرْفُ B حَرْفٌ سَاكِنٌ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَعْنِي "فَصْل دِرَاسِي":', opts: ['Classroom', 'Playground', 'Kitchen'], ans: 0, hint: 'الفَصْلُ الدِّرَاسِيُّ هُوَ Classroom.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُشِيرَ إِلَى أَقْلَامٍ كَثِيرَةٍ قَرِيبَةٍ:', words: ['These', 'are', 'pens.'], answer: 'These are pens.', hint: 'التَّرْتِيبُ الصَّحِيحُ: These are pens.' },
+          { type: 'mcq', q: 'إِذَا قَالَ لَكَ صَدِيقُكَ (Hello!)، مَا الرَّدُّ المُنَاسِبُ؟', opts: ['Hello!', 'Goodnight', 'Sorry'], ans: 0, hint: 'نَرُدُّ التَّحِيَّةَ بِمِثْلِهَا: Hello!' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: أَدَوَاتُ الفَصْلِ تُسَاعِدُنَا عَلَى التَّعَلُّمِ وَالكِتَابَةِ وَالقِرَاءَةِ.', ans: true, hint: 'نَعَمْ، الكِتَابُ وَالقَلَمُ وَالمِسْطَرَةُ تُسَاعِدُنَا فِي الدِّرَاسَةِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ "كِتَاب":', opts: ['Book', 'Ruler', 'Bag'], ans: 0, hint: 'كِتَابٌ تَعْنِي Book.' }
+        ]
+      },
+      {
+        id: 'en_u2_colors_shapes',
+        title: 'Unit 2: Garden of Colors, Shapes & Animals (حديقة الألوان والحيوانات)',
+        sub: 'الألوان، الأشكال الهندسية، والحيوانات من حولي',
+        icon: '🦋',
+        scenes: [
+          { text: 'يَا سَلَامِ! هَيَّا نَرْكُضْ مَعًا فِي حَدِيقَةِ الأَلْوَانِ الجَمِيلَةِ! هُنَاكَ نَرَى الشَّمْسَ الصَّفْرَاءَ Yellow، وَالسَّمَاءَ الزَّرْقَاءَ Blue، وَأَوْرَاقَ الشَّجَرِ الخَضْرَاءَ Green، وَالأَزْهَارَ الحَمْرَاءَ Red!' },
+          { text: 'وَانْظُرْ كَيْفَ تَتَسَابَقُ الأَشْكَالُ: الدَّائِرَةُ Circle، وَالمُرَبَّعُ Square، وَالمُثَلَّثُ Triangle، وَالنَّجْمَةُ Star! وَمَعَنَا أَصْدِقَاؤُنَا الظُّرَفَاءُ: القِطَّةُ Cat، وَالكَلْبُ Dog، وَالعُصْفُورُ Bird، وَالسَّمَكَةُ Fish!' },
+          { text: 'لَوْ سَأَلَنَا أَحَدٌ: What color is it? نُجِيبُ بِفَرَحٍ: It is yellow! هَيَّا نَجْمَعِ النُّجُومَ الذَّهَبِيَّةَ الْآنَ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'مَا لَوْنُ الشَّمْسِ المُشْرِقَةِ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ؟', opts: ['Yellow ☀️', 'Blue 🌊', 'Black ⬛'], ans: 0, hint: 'اللَّوْنُ الأَصْفَرُ هُوَ Yellow.' },
+          { type: 'match', q: 'صِلْ كُلَّ حَيَوَانٍ بِاسْمِهِ الصَّحِيحِ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ:', pairs: [['Cat', 'قِطَّةٌ 🐱'], ['Bird', 'عُصْفُورٌ 🐦'], ['Fish', 'سَمَكَةٌ 🐟']], hint: 'Cat قِطَّةٌ، Bird عُصْفُورٌ، Fish سَمَكَةٌ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الشَّكْلُ الَّذِي لَهُ ثَلَاثَةُ أَضْلَاعٍ يُسَمَّى (Triangle).', ans: true, hint: 'المُثَلَّثُ Triangle لَهُ ٣ أَضْلَاعٍ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَدُلُّ عَلَى اللَّوْنِ الأَخْضَرِ لِأَوْرَاقِ الشَّجَرِ:', opts: ['Green 🌿', 'Red 🍎', 'Orange 🍊'], ans: 0, hint: 'الأَخْضَرُ هُوَ Green.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُجِيبَ عَنْ سُؤَالِ اللَّوْنِ (What color is it?):', words: ['It', 'is', 'blue.'], answer: 'It is blue.', hint: 'نَبْدَأُ بِـ It ثُمَّ is ثُمَّ اللَّوْنِ blue.' },
+          { type: 'mcq', q: 'كَلِمَةُ (Square) تَعْنِي الشَّكْلَ الهَنْدَسِيَّ:', opts: ['المُرَبَّعَ 🟦', 'الدَّائِرَةَ ⭕', 'المُثَلَّثَ 🔺'], ans: 0, hint: 'Square هُوَ المُرَبَّعُ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (Dog) تَبْدَأُ بِحَرْفِ (D) وَصَوْتِهِ دَ.', ans: true, hint: 'نَعَمْ، Dog تَبْدَأُ بِحَرْفِ D.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ الحَيَوَانِ الَّذِي يَعِيشُ فِي المَاءِ:', opts: ['Fish 🐟', 'Cat 🐱', 'Rabbit 🐰'], ans: 0, hint: 'السَّمَكَةُ Fish تَعِيشُ فِي المَاءِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتَصِفَ قِطَّةً صَغِيرَةً لَطِيفَةً:', words: ['It', 'is', 'a', 'cat.'], answer: 'It is a cat.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: It is a cat.' },
+          { type: 'mcq', q: 'الحَرْفُ الأَوَّلُ فِي كَلِمَةِ (🍎 Apple) هُوَ:', opts: ['A', 'E', 'O'], ans: 0, hint: 'تُفَّاحَةٌ Apple تَبْدَأُ بِحَرْفِ A.' },
+          { type: 'mcq', q: 'مَا لَوْنُ السَّمَاءِ الصَّافِيَةِ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ؟', opts: ['Blue 🌤️', 'Red ❤️', 'Green 🌿'], ans: 0, hint: 'اللَّوْنُ الأَزْرَقُ هُوَ Blue.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (Circle) تَعْنِي الدَّائِرَةَ.', ans: true, hint: 'صَحِيحٌ! الدَّائِرَةُ هِيَ Circle.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ الحَيَوَانِ الَّذِي يَطِيرُ بِجَنَاحَيْهِ:', opts: ['Bird 🐦', 'Fish 🐟', 'Dog 🐶'], ans: 0, hint: 'العُصْفُورُ Bird يَطِيرُ فِي السَّمَاءِ.' },
+          { type: 'match', q: 'صِلْ كُلَّ شَكْلٍ هَنْدَسِيٍّ بِاسْمِهِ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ:', pairs: [['Circle ⭕', 'دَائِرَةٌ'], ['Star ⭐', 'نَجْمَةٌ'], ['Triangle 🔺', 'مُثَلَّثٌ']], hint: 'Circle دَائِرَةٌ، Star نَجْمَةٌ، Triangle مُثَلَّثٌ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتَصِفَ كَلْبًا صَغِيرًا:', words: ['It', 'is', 'a', 'dog.'], answer: 'It is a dog.', hint: 'التَّرْتِيبُ الصَّحِيحُ: It is a dog.' },
+          { type: 'mcq', q: 'مَا لَوْنُ التُّفَّاحَةِ الحَمْرَاءِ بِاللُّغَةِ الإِنْجِلِيزِيَّةِ؟', opts: ['Red 🍎', 'Yellow 🍋', 'Blue 📘'], ans: 0, hint: 'اللَّوْنُ الأَحْمَرُ هُوَ Red.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (Fish) تَبْدَأُ بِحَرْفِ (F).', ans: true, hint: 'نَعَمْ، Fish تَبْدَأُ بِحَرْفِ F.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ الحَيَوَانِ الأَلِيفِ (Cat):', opts: ['Cat 🐱', 'Lion 🦁', 'Bear 🐻'], ans: 0, hint: 'القِطَّةُ هِيَ Cat.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتَقُولَ إِنَّ الشَّمْسَ صَفْرَاءُ:', words: ['The', 'sun', 'is', 'yellow.'], answer: 'The sun is yellow.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: The sun is yellow.' },
+          { type: 'mcq', q: 'مَا الكَلِمَةُ الَّتِي تَعْنِي "نَجْمَة" بِاللُّغَةِ الإِنْجِلِيزِيَّةِ؟', opts: ['Star ⭐', 'Square 🟦', 'Circle ⭕'], ans: 0, hint: 'النَّجْمَةُ هِيَ Star.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: المُرَبَّعُ (Square) لَهُ أَرْبَعَةُ أَضْلَاعٍ مُتَسَاوِيَةٍ.', ans: true, hint: 'صَحِيحٌ! المُرَبَّعُ لَهُ ٤ أَضْلَاعٍ مُتَسَاوِيَةٍ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ اللَّوْنَ الأَخْضَرَ:', opts: ['Green 🌿', 'Blue 🌊', 'Red ❤️'], ans: 0, hint: 'الأَخْضَرُ هُوَ Green.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'math_2026',
+    title: 'Math (منهج الرياضيات ٢٠٢٦)',
+    sub: 'Numbers 1–20, Comparing, Addition, Subtraction & Shapes',
+    color: '#059669',
+    icon: '🔢',
+    lessons: [
+      {
+        id: 'math_ch1_nums',
+        title: 'Chapters 1–3: Numbers 1–20 & Comparing (الأعداد والمقارنة)',
+        sub: 'العد، السابق والتالي (Before / After)، والمقارنة (> < =)',
+        icon: '🔟',
+        scenes: [
+          { text: 'تَعَالَ نَعُدَّ مَعًا بِصَوْتٍ جَمِيلٍ مِنَ الوَاحِدِ حَتَّى العِشْرِينَ! الرَّقَمُ الَّذِي يَسْبِقُ الرَّقَمَ مُبَاشَرَةً نُسَمِّيهِ Before، وَالَّذِي يَأْتِي بَعْدَهُ مُبَاشَرَةً نُسَمِّيهِ After! مَثَلًا: قَبْلَ 10 يَأْتِي 9، وَبَعْدَ 10 يَأْتِي 11!' },
+          { text: 'وَانْظُرْ إِلَى التِّمْسَاحِ الذَّكِيِّ! فَمُهُ يُحِبُّ الرَّقَمَ الأَكْبَرَ دَائِمًا، فَيَفْتَحُ فَمَهُ نَحْوَ 14 عِنْدَ مُقَارَنَتِهِ بِـ 9: (14 > 9)! وَلَوْ تَسَاوَى الرَّقْمَانِ نَضَعُ عَلَامَةَ يُسَاوِي (=)!' },
+          { text: 'هَيَّا نُسَاعِدِ التِّمْسَاحَ الصَّغِيرَ فِي مُمْلَكَةِ الأَرْقَامِ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'مَا الرَّقَمُ الَّذِي يَأْتِي مُبَاشَرَةً بَعْدَ الرَّقَمِ 13 (After 13)؟', opts: ['14', '12', '15'], ans: 0, hint: 'بَعْدَ 13 يَأْتِي 14.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: العِبَارَةُ الرِّيَاضِيَّةُ (16 > 11) عِبَارَةٌ صَحِيحَةٌ.', ans: true, hint: 'نَعَمْ، 16 أَكْبَرُ مِنْ 11.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُمَثِّلُ الرَّقَمَ السَّابِقَ مُبَاشَرَةً لِلرَّقَمِ 10 (Before 10):', opts: ['9 (Nine)', '11 (Eleven)', '8 (Eight)'], ans: 0, hint: 'الرَّقَمُ الَّذِي يَسْبِقُ 10 مُبَاشَرَةً هُوَ 9.' },
+          { type: 'match', q: 'صِلْ كُلَّ رَقَمٍ بِاسْمِهِ المَكْتُوبِ بِالحُرُوفِ الإِنْجِلِيزِيَّةِ:', pairs: [['12', 'Twelve'], ['15', 'Fifteen'], ['20', 'Twenty']], hint: '12 Twelve، 15 Fifteen، 20 Twenty.' },
+          { type: 'order', q: 'رَتِّبِ الأَعْدَادَ التَّالِيَةَ تَصَاعُدِيًّا مِنَ الأَصْغَرِ إِلَى الأَكْبَرِ:', words: ['4', '9', '15', '19'], answer: '4 9 15 19', hint: 'ابْدَأْ بِأَصْغَرِ عَدَدٍ وَهُوَ 4 ثُمَّ 9 ثُمَّ 15 ثُمَّ 19.' },
+          { type: 'mcq', q: 'اخْتَرِ العَلَامَةَ المُنَاسِبَةَ لِلْمُقَارَنَةِ: 7 ..... 12', opts: ['< (Less than)', '> (Greater than)', '= (Equal)'], ans: 0, hint: 'العَدَدُ 7 أَصْغَرُ مِنْ 12، فَنَخْتَارُ عَلَامَةَ (<).' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الرَّقَمُ 10 يَتَكَوَّنُ مِنْ عَشَرَةٍ وَاحِدَةٍ (1 Ten) وَصِفْرٍ مِنَ الآحَادِ.', ans: true, hint: 'صَحِيحٌ! 10 تُسَاوِي عَشَرَةً وَاحِدَةً كَامِلَةً.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ أَكْبَرَ عَدَدٍ مِنَ الأَعْدَادِ التَّالِيَةِ:', opts: ['18', '13', '8'], ans: 0, hint: '18 هُوَ أَكْبَرُ عَدَدٍ بَيْنَ الخِيَارَاتِ.' },
+          { type: 'order', q: 'رَتِّبِ الأَعْدَادَ تَنَازُلِيًّا مِنَ الأَكْبَرِ إِلَى الأَصْغَرِ:', words: ['17', '11', '6', '2'], answer: '17 11 6 2', hint: 'ابْدَأْ بِأَكْبَرِ عَدَدٍ وَهُوَ 17 ثُمَّ 11 ثُمَّ 6 ثُمَّ 2.' },
+          { type: 'mcq', q: 'مَا العَدَدُ المَحْصُورُ بَيْنَ 18 وَ 20؟', opts: ['19 (Nineteen)', '17 (Seventeen)', '16 (Sixteen)'], ans: 0, hint: 'بَيْنَ 18 وَ 20 يَقَعُ العَدَدُ 19.' },
+          { type: 'mcq', q: 'مَا الرَّقَمُ الَّذِي يَسْبِقُ مُبَاشَرَةً الرَّقَمَ 15 (Before 15)؟', opts: ['14', '16', '13'], ans: 0, hint: 'قَبْلَ 15 مُبَاشَرَةً يَأْتِي 14.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: العِبَارَةُ (12 = 12) تَعْنِي أَنَّ العَدَدَيْنِ مُتَسَاوِيَانِ.', ans: true, hint: 'صَحِيحٌ! عَلَامَةُ (=) تَدُلُّ عَلَى التَّسَاوِي.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ الرَّقَمَ التَّالِي مُبَاشَرَةً لِلرَّقَمِ 19 (After 19):', opts: ['20 (Twenty)', '18 (Eighteen)', '17 (Seventeen)'], ans: 0, hint: 'بَعْدَ 19 مُبَاشَرَةً يَأْتِي 20.' },
+          { type: 'match', q: 'صِلْ كُلَّ رَقَمٍ بِمَا يُنَاسِبُهُ:', pairs: [['10', 'Ten'], ['11', 'Eleven'], ['18', 'Eighteen']], hint: '10 Ten، 11 Eleven، 18 Eighteen.' },
+          { type: 'order', q: 'رَتِّبِ الأَعْدَادَ (5، 12، 8، 16) تَصَاعُدِيًّا مِنَ الأَصْغَرِ إِلَى الأَكْبَرِ:', words: ['5', '8', '12', '16'], answer: '5 8 12 16', hint: 'التَّرْتِيبُ التَّصَاعُدِيُّ: 5، 8، 12، 16.' },
+          { type: 'mcq', q: 'اخْتَرِ العَلَامَةَ الصَّحِيحَةَ: 19 ..... 14', opts: ['> (Greater than)', '< (Less than)', '= (Equal)'], ans: 0, hint: '19 أَكْبَرُ مِنْ 14، فَنَسْتَخْدِمُ (>).' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الرَّقَمُ 6 أَكْبَرُ مِنَ الرَّقَمِ 9.', ans: false, hint: 'خَطَأَ! 6 أَصْغَرُ مِنْ 9.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ أَصْغَرَ عَدَدٍ مِنَ الأَعْدَادِ التَّالِيَةِ:', opts: ['3', '11', '15'], ans: 0, hint: '3 هُوَ أَصْغَرُ عَدَدٍ بَيْنَ الخِيَارَاتِ.' },
+          { type: 'order', q: 'رَتِّبِ الأَعْدَادَ (20، 14، 9، 1) تَنَازُلِيًّا مِنَ الأَكْبَرِ إِلَى الأَصْغَرِ:', words: ['20', '14', '9', '1'], answer: '20 14 9 1', hint: 'التَّرْتِيبُ التَّنَازُلِيُّ: 20، 14، 9، 1.' },
+          { type: 'mcq', q: 'كَمْ عَدَدَ الأَصَابِعِ فِي يَدَيْنِ كَامِلَتَيْنِ؟', opts: ['10 (Ten)', '5 (Five)', '8 (Eight)'], ans: 0, hint: 'كُلُّ يَدٍ بِهَا ٥ أَصَابِعَ، وَاليَدَانِ مَعًا بِهِمَا ١٠ أَصَابِعَ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الرَّقَمُ 17 يَقَعُ بَيْنَ 16 وَ 18.', ans: true, hint: 'صَحِيحٌ! 16، 17، 18.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ الرَّقَمَ (13):', opts: ['13 (Thirteen)', '16 (Sixteen)', '12 (Twelve)'], ans: 0, hint: '13 هُوَ Thirteen.' }
+        ]
+      },
+      {
+        id: 'math_ch4_add_sub',
+        title: 'Chapters 4–6: Addition, Subtraction & 2D Shapes (الجمع والطرح والأشكال)',
+        sub: 'الجمع (+)، الطرح (-)، ومكونات العدد 10، والأشكال الهندسية',
+        icon: '➕',
+        scenes: [
+          { text: 'عَلَامَةُ الجَمْعِ (+) تَجْمَعُ الأَصْدِقَاءَ مَعًا لِيَزْدَادَ عَدَدُهُمْ! مَثَلًا 6 + 4 = 10، يَا لَهُ مِنْ عَدَدٍ جَمِيلٍ! وَعَلَامَةُ الطَّرْحِ (-) تَأْخُذُ جُزْءًا لِنَعْرِفَ كَمْ تَبَقَّى مِثْلَ: 9 - 4 = 5!' },
+          { text: 'وَنَرَى أَيْضًا أَشْكَالًا جَمِيلَةً مِثْلَ الدَّائِرَةِ Circle، وَالمُثَلَّثِ Triangle، وَالمُرَبَّعِ Square، وَالمُسْتَطِيلِ Rectangle!' },
+          { text: 'هَيَّا بِنَا نَحُلَّ الأَلْغَازَ الرِّيَاضِيَّةَ بِمَرَحٍ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'احْسُبْ نَاتِجَ الجَمْعِ: 7 + 5 = .....', opts: ['12', '11', '13'], ans: 0, hint: 'ضَعْ 7 فِي عَقْلِكَ وَأَضِفْ 5: 8، 9، 10، 11، 12.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَاتِجُ طَرْحِ (10 - 6) يُسَاوِي 4.', ans: true, hint: 'نَعَمْ! 6 وَ 4 يُكَوِّنَانِ 10.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُكْمِلُ مُكَوِّنَاتِ العَدَدِ 10: 3 + ..... = 10', opts: ['7', '6', '8'], ans: 0, hint: '3 + 7 = 10.' },
+          { type: 'match', q: 'صِلْ كُلَّ شَكْلٍ هَنْدَسِيٍّ بِعَدَدِ أَضْلَاعِهِ الصَّحِيحِ:', pairs: [['Triangle 🔺', '3 sides'], ['Square 🟦', '4 equal sides'], ['Circle ⭕', '0 sides']], hint: 'المُثَلَّثُ لَهُ 3 أَضْلَاعٍ، وَالمُرَبَّعُ 4 أَضْلَاعٍ، وَالدَّائِرَةُ لَيْسَ لَهَا أَضْلَاعٌ.' },
+          { type: 'order', q: 'رَتِّبِ البِطَاقَاتِ لِتُكَوِّنَ مَسْأَلَةَ جَمْعٍ صَحِيحَةً:', words: ['8', '+', '2', '=', '10'], answer: '8 + 2 = 10', hint: 'المُعَادَلَةُ الصَّحِيحَةُ: 8 + 2 = 10.' },
+          { type: 'mcq', q: 'مَعَ مَرْيَمَ 9 تُفَّاحَاتٍ، أَكَلَتْ مِنْهَا 3 تُفَّاحَاتٍ. كَمْ تُفَّاحَةً تَبَقَّتْ مَعَهَا؟', opts: ['6', '5', '12'], ans: 0, hint: 'نَطْرَحُ: 9 - 3 = 6 تُفَّاحَاتٍ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: المُسْتَطِيلُ (Rectangle) لَهُ 4 أَضْلَاعٍ وَ 4 رُؤُوسٍ.', ans: true, hint: 'صَحِيحٌ! المُسْتَطِيلُ لَهُ 4 أَضْلَاعٍ وَ 4 رُؤُوسٍ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ نَاتِجَ: 15 - 5 = .....', opts: ['10', '5', '20'], ans: 0, hint: '15 نَاقِصُ 5 يُسَاوِي 10.' },
+          { type: 'order', q: 'رَتِّبِ البِطَاقَاتِ لِتُكَوِّنَ مَسْأَلَةَ طَرْحٍ صَحِيحَةً:', words: ['9', '-', '4', '=', '5'], answer: '9 - 4 = 5', hint: 'المُعَادَلَةُ الصَّحِيحَةُ: 9 - 4 = 5.' },
+          { type: 'mcq', q: 'أَيُّ شَكْلٍ مِنَ الأَشْكَالِ التَّالِيَةِ يُشْبِهُ شَرِيحَةَ البِيتْزَا؟', opts: ['Triangle 🔺', 'Circle ⭕', 'Square 🟦'], ans: 0, hint: 'شَرِيحَةُ البِيتْزَا شَكْلُهَا مُثَلَّثٌ Triangle.' },
+          { type: 'mcq', q: 'احْسُبْ نَاتِجَ الجَمْعِ: 6 + 4 = .....', opts: ['10', '9', '11'], ans: 0, hint: '6 + 4 = 10.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَاتِجُ طَرْحِ (8 - 3) يُسَاوِي 5.', ans: true, hint: 'صَحِيحٌ! 8 - 3 = 5.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُكْمِلُ مُكَوِّنَاتِ العَدَدِ 10: 5 + ..... = 10', opts: ['5', '4', '6'], ans: 0, hint: '5 + 5 = 10.' },
+          { type: 'match', q: 'صِلْ كُلَّ مَسْأَلَةٍ بِنَاتِجِهَا الصَّحِيحِ:', pairs: [['4 + 4', '8'], ['10 - 2', '8'], ['6 + 3', '9']], hint: '4+4=8، 10-2=8، 6+3=9.' },
+          { type: 'order', q: 'رَتِّبِ البِطَاقَاتِ لِتُكَوِّنَ مَسْأَلَةَ جَمْعٍ أُخْرَى:', words: ['5', '+', '5', '=', '10'], answer: '5 + 5 = 10', hint: 'التَّرْتِيبُ الصَّحِيحُ: 5 + 5 = 10.' },
+          { type: 'mcq', q: 'احْسُبْ نَاتِجَ الطَّرْحِ: 12 - 2 = .....', opts: ['10', '14', '8'], ans: 0, hint: '12 نَاقِصُ 2 يُسَاوِي 10.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الدَّائِرَةُ (Circle) لَيْسَ لَهَا أَضْلَاعٌ أَوْ رُؤُوسٌ.', ans: true, hint: 'نَعَمْ، الدَّائِرَةُ خَطٌّ مُنْحَنٍ مُغْلَقٌ بِلَا أَضْلَاعٍ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ نَاتِجَ: 10 + 0 = .....', opts: ['10', '0', '1'], ans: 0, hint: 'إِضَافَةُ الصِّفْرِ لَا تُغَيِّرُ العَدَدَ: 10 + 0 = 10.' },
+          { type: 'order', q: 'رَتِّبِ البِطَاقَاتِ لِتُكَوِّنَ مَسْأَلَةَ طَرْحٍ:', words: ['7', '-', '2', '=', '5'], answer: '7 - 2 = 5', hint: 'الجُمْلَةُ الرِّيَاضِيَّةُ: 7 - 2 = 5.' },
+          { type: 'mcq', q: 'أَيُّ شَكْلٍ يُشْبِهُ السَّاعَةَ الحَائِطِيَّةَ المُسْتَدِيرَةَ؟', opts: ['Circle ⭕', 'Triangle 🔺', 'Square 🟦'], ans: 0, hint: 'السَّاعَةُ المُسْتَدِيرَةُ تَشْبِهُ الدَّائِرَةَ Circle.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: 2 + 8 تُسَاوِي 8 + 2.', ans: true, hint: 'صَحِيحٌ! فِي الجَمْعِ يُمْكِنُ تَبْدِيلُ الأَعْدَادِ وَيَبْقَى النَّاتِجُ 10.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُمَثِّلُ نَاتِجَ: 11 + 2 = .....', opts: ['13', '12', '14'], ans: 0, hint: '11 + 2 = 13.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'discover_2026',
+    title: 'Discover (ديسكفر ٢٠٢٦)',
+    sub: 'Who Am I? & The World Around Me (متعدد التخصصات)',
+    color: '#7c3aed',
+    icon: '🌍',
+    lessons: [
+      {
+        id: 'disc_t1_me',
+        title: 'Theme 1: Who Am I? (من أكون؟ والحواس الخمس)',
+        sub: 'الحواس الخمس، العائلة، والاحتياجات الأساسية للإنسان',
+        icon: '👀',
+        scenes: [
+          { text: 'لَدَيْنَا خَمْسُ حَوَاسَّ رَائِعَةٍ نَعْرِفُ بِهَا العَالَمَ! بِعَيْنَيْنَا نَرَى البَصَرَ Sight، وَبِأُذُنَيْنَا نَسْمَعُ السَّمْعَ Hearing، وَبِأَنْفِنَا نَشُمُّ الوُرُودَ Smell، وَبِلِسَانِنَا نَتَذَوَّقُ الحَلْوَى Taste، وَبِأَيْدِينَا نَلْمِسُ اللَّمْسَ Touch!' },
+          { text: 'وَلِكَيْ نَعِيشَ وَنَكْبُرَ بِصِحَّةٍ نَحْتَاجُ إِلَى الطَّعَامِ الصِّحِّيِّ Food، وَالمَاءِ Water، وَالهَوَاءِ Air، وَالمَسْكَنِ Shelter!' },
+          { text: 'هَيَّا نَكْتَشِفْ أَسْرَارَ أَنْفُسِنَا مَعًا!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'بِأَيِّ حَاسَّةٍ نَسْمَعُ صَوْتَ الجَرَسِ وَالمُوسِيقَى؟', opts: ['Hearing (السَّمْعُ) 👂', 'Sight (البَصَرُ) 👀', 'Smell (الشَّمُّ) 👃'], ans: 0, hint: 'نَسْمَعُ الأَصْوَاتَ بِأُذُنِنَا عَنْ طَرِيقِ حَاسَّةِ Hearing.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: المَاءُ وَالغِذَاءُ وَالهَوَاءُ مِنَ الاحْتِيَاجَاتِ الأَسَاسِيَّةِ لِلْحَيَاةِ.', ans: true, hint: 'صَحِيحٌ! لَا يَسْتَطِيعُ الإِنْسَانُ العَيْشَ بِدُونِهَا.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَدُلُّ عَلَى الحَاسَّةِ الَّتِي نَسْتَخْدِمُهَا لِتَذَوُّقِ العَسَلِ:', opts: ['Taste (التَّذَوُّقُ) 👅', 'Touch (اللَّمْسُ) ✋', 'Sight (البَصَرُ) 👀'], ans: 0, hint: 'نَتَذَوَّقُ الطَّعَامَ بِلِسَانِنَا: Taste.' },
+          { type: 'match', q: 'صِلْ كُلَّ حَاسَّةٍ بِالعُضْوِ المَسْؤُولِ عَنْهَا فِي جِسْمِ الإِنْسَانِ:', pairs: [['Sight (البَصَرُ)', 'Eyes (العَيْنَانِ) 👀'], ['Smell (الشَّمُّ)', 'Nose (الأَنْفُ) 👃'], ['Touch (اللَّمْسُ)', 'Hands (اليَدَانِ) ✋']], hint: 'البَصَرُ بِالعَيْنَيْنِ، وَالشَّمُّ بِالأَنْفِ، وَاللَّمْسُ بِاليَدَيْنِ.' },
+          { type: 'order', q: 'رَتِّبْ مَرَاحِلَ نُمُوِّ الإِنْسَانِ مِنَ الأَصْغَرِ إِلَى الأَكْبَرِ:', words: ['رَضِيعٌ (Baby)', 'طِفْلٌ (Child)', 'شَابٌّ (Adult)'], answer: 'رَضِيعٌ (Baby) طِفْلٌ (Child) شَابٌّ (Adult)', hint: 'نَبْدَأُ رَضِيعًا ثُمَّ طِفْلًا ثُمَّ شَابًّا كَبِيرًا.' },
+          { type: 'mcq', q: 'عِنْدَمَا نَلْمِسُ مُكَعَّبًا مِنَ الثَّلْجِ نَشْعُرُ أَنَّهُ بَارِدٌ بِاسْتِخْدَامِ حَاسَّةِ:', opts: ['Touch (اللَّمْسُ)', 'Hearing (السَّمْعُ)', 'Taste (التَّذَوُّقُ)'], ans: 0, hint: 'حَاسَّةُ اللَّمْسِ Touch تَجْعَلُنَا نَشْعُرُ بِالبُرُودَةِ وَالسُّخُونَةِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الأَلْعَابُ الإِلِكْتْرُونِيَّةُ مِنَ الاحْتِيَاجَاتِ الأَسَاسِيَّةِ الَّتِي لَا نَعِيشُ بِدُونِهَا.', ans: false, hint: 'خَطَأَ! الأَلْعَابُ مِنَ الرَّغَبَاتِ (Wants) وَلَيْسَتِ احْتِيَاجَاتٍ أَسَاسِيَّةً.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ عَدَدَ حَوَاسِّ الإِنْسَانِ:', opts: ['5 (Five Senses)', '3 (Three)', '7 (Seven)'], ans: 0, hint: 'لَدَيْنَا 5 حَوَاسَّ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً عَنْ حَوَاسِّنَا:', words: ['I', 'see', 'with', 'my', 'eyes.'], answer: 'I see with my eyes.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: I see with my eyes.' },
+          { type: 'mcq', q: 'الطَّبِيبُ (Doctor) وَالمُعَلِّمُ (Teacher) يُقَدِّمَانِ لَنَا:', opts: ['خَدَمَاتٍ نَافِعَةً لِلْمُجْتَمَعِ', 'أَلْعَابًا فَقَطْ', 'طَعَامًا لِلْحَيَوَانَاتِ'], ans: 0, hint: 'كُلُّ مِهْنَةٍ تُقَدِّمُ خِدْمَةً مُهِمَّةً تُسَاعِدُ المُجْتَمَعَ.' },
+          { type: 'mcq', q: 'بِأَيِّ حَاسَّةٍ نَشُمُّ رَائِحَةَ الوَرْدِ الجَمِيلِ؟', opts: ['Smell (الشَّمُّ) 👃', 'Sight (البَصَرُ) 👀', 'Taste (التَّذَوُّقُ) 👅'], ans: 0, hint: 'نَشُمُّ الرَّوَائِحَ بِالأَنْفِ عَنْ طَرِيقِ حَاسَّةِ Smell.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: المَسْكَنُ (Shelter) يَحْمِينَا مِنَ البَرْدِ وَالحَرِّ وَالأَخْطَارِ.', ans: true, hint: 'صَحِيحٌ! المَسْكَنُ مِنَ الاحْتِيَاجَاتِ الأَسَاسِيَّةِ لِلْإِنْسَانِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُمَثِّلُ غِذَاءً صِحِّيًا (Healthy Food):', opts: ['🥗 خَضْرَاوَاتٌ وَفَاكِهَةٌ', '🍬 حَلْوَى كَثِيرَةٌ', '🥤 مَشْرُوبَاتٌ غَازِيَّةٌ'], ans: 0, hint: 'الخَضْرَاوَاتُ وَالفَاكِهَةُ طَعَامٌ صِحِّيٌّ يُقَوِّي أَجْسَامَنَا.' },
+          { type: 'match', q: 'صِلْ كُلَّ حَاسَّةٍ بِمِثَالٍ عَمَلِيٍّ لَهَا:', pairs: [['Hearing (السَّمْعُ)', 'سَمَاعُ زَقْزَقَةِ العُصْفُورِ'], ['Taste (التَّذَوُّقُ)', 'مَعْرِفَةُ طَعْمِ اللَّيْمُونِ'], ['Sight (البَصَرُ)', 'رُؤْيَةُ أَلْوَانِ قَوْسِ قُزَحَ']], hint: 'نَسْمَعُ العُصْفُورَ، نَتَذَوَّقُ اللَّيْمُونَ، وَنَرَى الأَلْوَانَ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً عَنِ السَّمْعِ:', words: ['I', 'hear', 'with', 'my', 'ears.'], answer: 'I hear with my ears.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: I hear with my ears.' },
+          { type: 'mcq', q: 'مَا العُضْوُ المَسْؤُولُ عَنْ حَاسَّةِ التَّذَوُّقِ (Taste)؟', opts: ['اللِّسَانُ (Tongue)', 'الأُذُنُ (Ear)', 'العَيْنُ (Eye)'], ans: 0, hint: 'نَتَذَوَّقُ بِاللِّسَانِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: أَفْرَادُ العَائِلَةِ يَتَعَاوَنُونَ وَيُسَاعِدُ بَعْضُهُمْ بَعْضًا.', ans: true, hint: 'نَعَمْ، التَّعَاوُنُ وَالمَحَبَّةُ يَجْعَلَانِ العَائِلَةَ سَعِيدَةً.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يُمَثِّلُ مِنَ الرَّغَبَاتِ (Wants) وَلَيْسَ احْتِيَاجًا أَسَاسِيًّا:', opts: ['🚲 دَرَّاجَةُ لَعِبٍ', '💧 مَاءٌ نَقِيٌّ', '🍞 طَعَامٌ'], ans: 0, hint: 'الدَّرَّاجَةُ مِنَ الرَّغَبَاتِ الإِضَافِيَّةِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً عَنِ الشَّمِّ:', words: ['I', 'smell', 'with', 'my', 'nose.'], answer: 'I smell with my nose.', hint: 'التَّرْتِيبُ الصَّحِيحُ: I smell with my nose.' },
+          { type: 'mcq', q: 'نَغْسِلُ أَيْدِيَنَا بِالْمَاءِ وَالصَّابُونِ قَبْلَ الطَّعَامِ لِكَيْ:', opts: ['نَحْفَظَ صِحَّتَنَا وَنَتَجَنَّبَ الجَرَاثِيمَ', 'نُبَلِّلَ مَلَابِسَنَا فَقَطْ', 'نُضَيِّعَ الوَقْتَ'], ans: 0, hint: 'النَّظَافَةُ تَحْمِينَا مِنَ الأَمْرَاضِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الإِنْسَانُ يَكْبُرُ وَيَتَغَيَّرُ جِسْمُهُ مَعَ مُرُورِ السَّنَوَاتِ.', ans: true, hint: 'صَحِيحٌ! يَنْمُو الإِنْسَانُ وَتَتَغَيَّرُ مَرَاحِلُ عُمُرِهِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ عُضْوَ حَاسَّةِ اللَّمْسِ:', opts: ['✋ اليَدُ (Hand)', '👁️ العَيْنُ (Eye)', '👃 الأَنْفُ (Nose)'], ans: 0, hint: 'نَلْمِسُ بِاليَدَيْنِ.' }
+        ]
+      },
+      {
+        id: 'disc_t2_world',
+        title: 'Theme 2: The World Around Me (العالم من حولي)',
+        sub: 'الكائنات الحية والجماد، أجزاء النبات، والبيئة',
+        icon: '🌱',
+        scenes: [
+          { text: 'انْظُرْ حَوْلَكَ! الكَائِنُ الحَيُّ Living thing يَكْبُرُ وَيَأْكُلُ وَيَشْرَبُ مِثْلَ القِطَّةِ وَالشَّجَرَةِ، أَمَّا الجَمَادُ Non-living thing فَلَا يَكْبُرُ وَلَا يَأْكُلُ مِثْلَ الكُرَةِ وَالسَّيَّارَةِ!' },
+          { text: 'وَلِلنَّبَاتِ أَجْزَاءٌ جَمِيلَةٌ: الجُذُورُ Roots تَشْرَبُ المَاءَ مِنَ الأَرْضِ، وَالسَّاقُ Stem يَحْمِلُهَا، وَالأَوْرَاقُ Leaves تَصْنَعُ الغِذَاءَ، وَالزَّهْرَةُ Flower تَبْدُو رَائِعَةً!' },
+          { text: 'وَنَحْنُ نُحَافِظُ عَلَى نَظَافَةِ بِيئَتِنَا دَائِمًا!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'أَيُّ جُزْءٍ مِنْ أَجْزَاءِ النَّبَاتِ يَنْمُو تَحْتَ التُّرْبَةِ وَيَمْتَصُّ المَاءَ؟', opts: ['Roots (الجُذُورُ)', 'Flower (الزَّهْرَةُ)', 'Leaves (الأَوْرَاقُ)'], ans: 0, hint: 'الجُذُورُ Roots تُثَبِّتُ النَّبَاتَ وَتَمْتَصُّ المَاءَ مِنَ التُّرْبَةِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الشَّجَرَةُ وَالعُصْفُورَةُ مِنَ الكَائِنَاتِ الحَيَّةِ (Living things).', ans: true, hint: 'نَعَمْ، كِلَاهُمَا يَنْمُو وَيَحْتَاجُ لِلْمَاءِ وَالهَوَاءِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُمَثِّلُ شَيْئًا غَيْرَ حَيٍّ (Non-living thing):', opts: ['🚗 السَّيَّارَةُ (Car)', '🐱 القِطَّةُ (Cat)', '🌻 الزَّهْرَةُ (Flower)'], ans: 0, hint: 'السَّيَّارَةُ جَمَادٌ لَا يَنْمُو وَلَا يَتَنَفَّسُ.' },
+          { type: 'match', q: 'صِلْ كُلَّ جُزْءٍ مِنْ أَجْزَاءِ النَّبَاتِ بِوَظِيفَتِهِ:', pairs: [['Roots (الجُذُورُ)', 'تَمْتَصُّ المَاءَ مِنَ التُّرْبَةِ'], ['Stem (السَّاقُ)', 'يَحْمِلُ الأَوْرَاقَ وَالزَّهْرَةَ'], ['Leaves (الأَوْرَاقُ)', 'تَصْنَعُ الغِذَاءَ لِلنَّبَاتِ']], hint: 'الجُذُورُ تَمْتَصُّ المَاءَ، السَّاقُ يَحْمِلُ النَّبَاتَ، وَالأَوْرَاقُ تَصْنَعُ الغِذَاءَ.' },
+          { type: 'order', q: 'رَتِّبْ أَجْزَاءَ النَّبَاتِ مِنَ الأَسْفَلِ (تَحْتَ الأَرْضِ) إِلَى الأَعْلَى:', words: ['Roots (الجُذُورُ)', 'Stem (السَّاقُ)', 'Flower (الزَّهْرَةُ)'], answer: 'Roots (الجُذُورُ) Stem (السَّاقُ) Flower (الزَّهْرَةُ)', hint: 'نَبْدَأُ بِالجُذُورِ فِي الأَسْفَلِ ثُمَّ السَّاقِ ثُمَّ الزَّهْرَةِ فِي الأَعْلَى.' },
+          { type: 'mcq', q: 'مَاذَا يَحْتَاجُ النَّبَاتُ لِكَيْ يَنْمُوَ وَيَكْبُرَ؟', opts: ['المَاءُ وَالهَوَاءُ وَضَوْءُ الشَّمْسِ', 'الحَلْوَى وَالعَصِيرُ', 'التِّلْفَازُ وَاللَّعِبُ'], ans: 0, hint: 'يَحْتَاجُ النَّبَاتُ إِلَى المَاءِ وَالهَوَاءِ وَضَوْءِ الشَّمْسِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: إِلْقَاءُ القُمَامَةِ فِي نَهْرِ النِّيلِ سُلُوكٌ صَحِيحٌ يَحْمِي الأَسْمَاكَ.', ans: false, hint: 'خَطَأَ! إِلْقَاءُ القُمَامَةِ يُلَوِّثُ المَاءَ وَيُؤْذِي الكَائِنَاتِ الحَيَّةَ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ الكَائِنِ الحَيِّ (Living thing):', opts: ['🐟 السَّمَكَةُ (Fish)', '⚽ الكُرَةُ (Ball)', '📘 الكِتَابُ (Book)'], ans: 0, hint: 'السَّمَكَةُ كَائِنٌ حَيٌّ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ قَاعِدَةً لِحِمَايَةِ البِيئَةِ:', words: ['Keep', 'our', 'Earth', 'clean.'], answer: 'Keep our Earth clean.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: Keep our Earth clean.' },
+          { type: 'mcq', q: 'تُشْرِقُ الشَّمْسُ فِي السَّمَاءِ وَتُعْطِينَا:', opts: ['الضَّوْءَ وَالحَرَارَةَ', 'المَطَرَ وَالثَّلْجَ', 'الظَّلَامَ'], ans: 0, hint: 'الشَّمْسُ مَصْدَرُ الضَّوْءِ وَالحَرَارَةِ عَلَى الأَرْضِ.' },
+          { type: 'mcq', q: 'أَيُّ جُزْءٍ فِي النَّبَاتِ يَحْمِلُ الأَوْرَاقَ وَالأَزْهَارَ وَيَنْقُلُ المَاءَ؟', opts: ['Stem (السَّاقُ)', 'Roots (الجُذُورُ)', 'Soil (التُّرْبَةُ)'], ans: 0, hint: 'السَّاقُ Stem يَحْمِلُ أَجْزَاءَ النَّبَاتِ العُلْوِيَّةَ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الحَجَرُ وَالكُرْسِيُّ مِنَ الجَمَادَاتِ (Non-living things).', ans: true, hint: 'صَحِيحٌ! الجَمَادُ لَا يَنْمُو وَلَا يَتَغَذَّى.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَدُلُّ عَلَى سُلُوكٍ صَدِيقٍ لِلْبِيئَةِ:', opts: ['🌳 زَرْعُ الأَشْجَارِ', '🔥 حَرْقُ القُمَامَةِ', '🚰 تَرْكُ الصُّنْبُورِ مَفْتُوحًا'], ans: 0, hint: 'زَرْعُ الأَشْجَارِ يُجَمِّلُ البِيئَةَ وَيُنَقِّي الهَوَاءَ.' },
+          { type: 'match', q: 'صِلْ كُلَّ عُنْصُرٍ بِتَصْنِيفِهِ الصَّحِيحِ:', pairs: [['🌳 الشَّجَرَةُ', 'كَائِنٌ حَيٌّ'], ['🧸 الدُّبُّ اللُّعْبَةُ', 'جَمَادٌ'], ['☀️ الشَّمْسُ', 'مَصْدَرُ ضَوْءٍ وَحَرَارَةٍ']], hint: 'الشَّجَرَةُ كَائِنٌ حَيٌّ، اللُّعْبَةُ جَمَادٌ، وَالشَّمْسُ تُعْطِي الضَّوْءَ وَالحَرَارَةَ.' },
+          { type: 'order', q: 'رَتِّبْ مَرَاحِلَ نُمُوِّ النَّبَاتِ مِنَ البِدَايَةِ:', words: ['بَذْرَةٌ (Seed)', 'نَبْتَةٌ صَغِيرَةٌ', 'شَجَرَةٌ كَبِيرَةٌ'], answer: 'بَذْرَةٌ (Seed) نَبْتَةٌ صَغِيرَةٌ شَجَرَةٌ كَبِيرَةٌ', hint: 'نَزْرَعُ البَذْرَةَ فَتَصِيرُ نَبْتَةً صَغِيرَةً ثُمَّ شَجَرَةً.' },
+          { type: 'mcq', q: 'كَيْفَ نُحَافِظُ عَلَى المَاءِ النَّظِيفِ؟', opts: ['نُغْلِقُ الصُّنْبُورَ بَعْدَ الِانْتِهَاءِ وَلَا نُلَوِّثُهُ', 'نَتْرُكُهُ يَسِيلُ بِدُونِ فَائِدَةٍ', 'نُلْقِي فِيهِ الأَوْرَاقَ وَالمُخَلَّفَاتِ'], ans: 0, hint: 'الحِفَاظُ عَلَى المَاءِ وَاجِبٌ عَلَى كُلِّ إِنْسَانٍ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الأَوْرَاقُ (Leaves) تُسَاعِدُ النَّبَاتَ فِي صُنْعِ غِذَائِهِ.', ans: true, hint: 'نَعَمْ، أَوْرَاقُ النَّبَاتِ تَصْنَعُ الغِذَاءَ بِمُسَاعَدَةِ ضَوْءِ الشَّمْسِ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ "زَهْرَة" بِاللُّغَةِ الإِنْجِلِيزِيَّةِ:', opts: ['Flower 🌸', 'Root 🌱', 'Car 🚗'], ans: 0, hint: 'الزَّهْرَةُ هِيَ Flower.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً عَنِ النَّبَاتِ:', words: ['Plants', 'need', 'water', 'and', 'sun.'], answer: 'Plants need water and sun.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: Plants need water and sun.' },
+          { type: 'mcq', q: 'مَا لَوْنُ أَوْرَاقِ الشَّجَرِ السَّلِيمَةِ غَالِبًا؟', opts: ['الأَخْضَرُ (Green)', 'الأَسْوَدُ (Black)', 'الأَزْرَقُ (Blue)'], ans: 0, hint: 'أَوْرَاقُ النَّبَاتِ الصَّحِيحَةِ لَوْنُهَا أَخْضَرُ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: العُصْفُورُ يَتَنَفَّسُ وَيَتَحَرَّكُ وَيَكْبُرُ لِأَنَّهُ كَائِنٌ حَيٌّ.', ans: true, hint: 'صَحِيحٌ! العُصْفُورُ مِنَ الكَائِنَاتِ الحَيَّةِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يُمَثِّلُ جَمَادًا:', opts: ['⚽ الكُرَةُ', '🐦 العُصْفُورُ', '🐕 الكَلْبُ'], ans: 0, hint: 'الكُرَةُ جَمَادٌ.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'arabic_2026',
+    title: 'اللغة العربية (منهج ٢٠٢٦)',
+    sub: 'الحروف والحركات، المدود، التاء المربوطة، والأساليب',
+    color: '#d97706',
+    icon: '🇪🇬',
+    lessons: [
+      {
+        id: 'ar_u1_harakat',
+        title: 'الوحدة الأولى: الحركات القصيرة والمدود (الوعي الصوتي)',
+        sub: 'الفتحة والضمة والكسرة والسكون، وحروف المد الثلاثة',
+        icon: '🎈',
+        scenes: [
+          { text: 'يَا لَجَمَالِ حُرُوفِنَا العَرَبِيَّةِ! الفَتْحَةُ تَفْتَحُ فَمَنَا بِابْتِسَامَةٍ (أَ - أَسَد)، وَالضَّمَّةُ تَضُمُّ شَفَتَيْنَا (بُ - بُرْتُقَال)، وَالكَسْرَةُ تَكْسِرُ الصَّوْتَ لِأَسْفَلَ (بِ - بِطِّيخ)، وَالسُّكُونُ هَادِئٌ جَمِيلٌ (شَمْـس)!' },
+          { text: 'وَلَوْ أَرَدْنَا أَنْ نَمُدَّ الصَّوْتَ طَوِيلًا نَسْتَعِينُ بِحُرُوفِ المَدِّ: الأَلِفُ مِثْلَ (بَاب)، وَالوَاوُ مِثْلَ (عُصْفُور)، وَاليَاءُ مِثْلَ (فِيل)!' },
+          { text: 'هَيَّا نَغْنِّي وَنَلْعَبْ مَعَ الحُرُوفِ وَالمُدُودِ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'مَا الحَرَكَةُ المَوْجُودَةُ عَلَى حَرْفِ الأَلِفِ فِي كَلِمَةِ (🍎 أَسَد)؟', opts: ['الفَتْحَةُ (أَ)', 'الضَّمَّةُ (أُ)', 'الكَسْرَةُ (إِ)'], ans: 0, hint: 'نَفْتَحُ فَمَنَا عِنْدَ نُطْقِ (أَ - أَسَد).' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (🐘 فِـيل) تَحْتَوِي عَلَى مَدٍّ بِاليَاءِ.', ans: true, hint: 'نَعَمْ، مَدَدْنَا صَوْتَ الفَاءِ المَكْسُورَةِ بِاليَاءِ: فِـيل.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ الكَلِمَةَ الَّتِي تَبْدَأُ بِحَرْفٍ مَضْمُومٍ (بُـ):', opts: ['🍊 بُرْتُقَال', '🦆 بَطَّة', '🍉 بِطِّيخ'], ans: 0, hint: 'بُرْتُقَال تَبْدَأُ بِبَاءٍ عَلَيْهَا ضَمَّةٌ (بُـ).' },
+          { type: 'match', q: 'صِلْ كُلَّ كَلِمَةٍ بِنَوْعِ المَدِّ المَوْجُودِ فِيهَا:', pairs: [['تُـوت 🫐', 'مَدٌّ بِالوَاوِ'], ['بَـاب 🚪', 'مَدٌّ بِالأَلِفِ'], ['تِـين 🍈', 'مَدٌّ بِاليَاءِ']], hint: 'تُوت مَدٌّ بِالوَاوِ، بَاب مَدٌّ بِالأَلِفِ، تِـين مَدٌّ بِاليَاءِ.' },
+          { type: 'order', q: 'ادْمِجِ المَقَاطِعَ الصَّوْتِيَّةَ التَّالِيَةَ لِتُكَوِّنَ كَلِمَةً صَحِيحَةً:', words: ['قَـ', 'ـلَـ', 'ـمٌ'], answer: 'قَـ ـلَـ ـمٌ', hint: 'عِنْدَ دَمْجِ الحُرُوفِ تَتَكَوَّنُ كَلِمَةُ: قَلَمٌ.' },
+          { type: 'mcq', q: 'أَيُّ كَلِمَةٍ مِنَ الكَلِمَاتِ التَّالِيَةِ تَحْتَوِي عَلَى حَرْفٍ سَاكِنٍ؟', opts: ['شَمْـس ☀️', 'أَسَـد 🦁', 'جَمَـل 🐪'], ans: 0, hint: 'حَرْفُ المِيمِ فِي كَلِمَةِ (شَمْـس) عَلَيْهِ سُكُونٌ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الحَرْفُ المَمْدُودُ يَأْتِي دَائِمًا قَبْلَ حَرْفِ المَدِّ مُبَاشَرَةً.', ans: true, hint: 'صَحِيحٌ! الحَرْفُ المَمْدُودُ يَسْبِقُ حَرْفَ المَدِّ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ التَّحْلِيلَ الصَّحِيحَ لِكَلِمَةِ (بَيْت):', opts: ['بَيْـ / ت', 'بَ / يْ / ت', 'بَيْت'], ans: 0, hint: 'السَّاكِنُ يَأْخُذُ المُتَحَرِّكَ الَّذِي قَبْلَهُ فِي مَقْطَعٍ وَاحِدٍ: بَيْـ / ت.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً مُفِيدَةً عَنِ الأُسْرَةِ:', words: ['أَنَا', 'أُحِبُّ', 'أُسْرَتِي.'], answer: 'أَنَا أُحِبُّ أُسْرَتِي.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: أَنَا أُحِبُّ أُسْرَتِي.' },
+          { type: 'mcq', q: 'كَلِمَةُ (عُصْفُور 🐦) الحَرْفُ المَمْدُودُ فِيهَا هُوَ:', opts: ['الفَاءُ (فُـ)', 'العَيْنُ (عُـ)', 'الرَّاءُ (ر)'], ans: 0, hint: 'مَدَدْنَا حَرْفَ الفَاءِ بِالوَاوِ: فُـو.' },
+          { type: 'mcq', q: 'مَا الحَرَكَةُ المَوْجُودَةُ عَلَى حَرْفِ البَاءِ فِي كَلِمَةِ (🍉 بِـطِّيخ)؟', opts: ['الكَسْرَةُ (بِـ)', 'الفَتْحَةُ (بَـ)', 'الضَّمَّةُ (بُـ)'], ans: 0, hint: 'نَكْسِرُ الصَّوْتَ لِأَسْفَلَ: بِـطِّيخ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: حَرْفُ المَدِّ بِالأَلِفِ يَكُونُ خَالِيًا مِنَ الحَرَكَاتِ وَيُسْبَقُ بِفَتْحَةٍ.', ans: true, hint: 'صَحِيحٌ! مِثْلُ: كِـتَـاب.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةً بِهَا مَدٌّ بِالأَلِفِ:', opts: ['قِـطَـار 🚂', 'نُـور 💡', 'سَرِيـر 🛏️'], ans: 0, hint: 'قِـطَـار بِهَا أَلِفُ المَدِّ بَعْدَ الطَّاءِ المَفْتُوحَةِ.' },
+          { type: 'match', q: 'صِلْ كُلَّ حَرَكَةٍ بِصَوْتِهَا الصَّحِيحِ مَعَ حَرْفِ المِيمِ:', pairs: [['مَـ', 'فَتْحَةٌ'], ['مُـ', 'ضَمَّةٌ'], ['مِـ', 'كَسْرَةٌ']], hint: 'مَـ فَتْحَةٌ، مُـ ضَمَّةٌ، مِـ كَسْرَةٌ.' },
+          { type: 'order', q: 'ادْمِجِ المَقَاطِعَ لِتُكَوِّنَ كَلِمَةَ (بَاب):', words: ['بَـا', 'بٌ'], answer: 'بَـا بٌ', hint: 'عِنْدَ الدَّمْجِ تَتَكَوَّنُ كَلِمَةُ: بَابٌ.' },
+          { type: 'mcq', q: 'أَيُّ كَلِمَةٍ تَحْتَوِي عَلَى مَدٍّ بِالوَاوِ؟', opts: ['حُـوت 🐋', 'بَـاب 🚪', 'دِيـك 🐓'], ans: 0, hint: 'حُـوت بِهَا وَاوُ المَدِّ بَعْدَ الحَاءِ المَضْمُومَةِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: السُّكُونُ يُنْطَقُ وَحْدَهُ فِي أَوَّلِ الكَلِمَةِ.', ans: false, hint: 'خَطَأَ! الحَرْفُ السَّاكِنُ لَا يُنْطَقُ فِي أَوَّلِ الكَلِمَةِ وَيُقْرَأُ مَعَ مَا قَبْلَهُ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةً تَبْدَأُ بِحَرْفٍ مَفْتُوحٍ (جَـ):', opts: ['🐪 جَمَل', '🧀 جُبْن', '🎸 جِيتَار'], ans: 0, hint: 'جَمَل تَبْدَأُ بِجِيمٍ مَفْتُوحَةٍ (جَـ).' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً جَمِيلَةً:', words: ['أَقْرَأُ', 'كِتَابًا', 'مُفِيدًا.'], answer: 'أَقْرَأُ كِتَابًا مُفِيدًا.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: أَقْرَأُ كِتَابًا مُفِيدًا.' },
+          { type: 'mcq', q: 'كَلِمَةُ (عَصِير 🧃) تَحْتَوِي عَلَى مَدٍّ بِـ:', opts: ['اليَاءِ', 'الأَلِفِ', 'الوَاوِ'], ans: 0, hint: 'عَـصِـير بِهَا مَدٌّ بِاليَاءِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: حُرُوفُ المَدِّ الثَّلَاثَةُ هِيَ: الأَلِفُ، وَالوَاوُ، وَاليَاءُ.', ans: true, hint: 'نَعَمْ، حُرُوفُ المَدِّ ثَلَاثَةٌ: ا، و، ي.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ (أُمِّي):', opts: ['أُمِّي ❤️', 'أَبِي', 'أَخِي'], ans: 0, hint: 'هَذَا هُوَ بَالُونُ (أُمِّي).' }
+        ]
+      },
+      {
+        id: 'ar_u2_asalib',
+        title: 'الوحدة الثانية: الأساليب والتراكيب (هذا وهذه / أنا ونحن)',
+        sub: 'أسماء الإشارة، ضمائر المتكلم، والتاء المربوطة وياء الملكية',
+        icon: '👉',
+        scenes: [
+          { text: 'نَقُولُ هَـذَا لِلْوَلَدِ وَالقَلَمِ، وَنَقُولُ هَـذِهِ لِلْبِنْتِ وَالزَّهْرَةِ الجَمِيلَةِ! وَإِذَا تَكَلَّمْتُ عَنْ نَفْسِي وَحْدِي أَقُولُ: أَنَا، وَإِذَا تَكَلَّمْنَا جَمِيعًا نَقُولُ: نَحْنُ!' },
+          { text: 'وَلَوْ كَانَ الكِتَابُ لِي أَقُولُ: كِتَابِي، وَلَوْ كَانَتِ المَدْرَسَةُ لِي أَقُولُ: مَدْرَسَتِي!' },
+          { text: 'هَيَّا نَتَحَدَّثْ بِالعَرَبِيَّةِ الفَصِيحَةِ الجَمِيلَةِ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'أَكْمِلْ بِاسْمِ الإِشَارَةِ المُنَاسِبِ: ....... وَلَدٌ مُجْتَهِدٌ.', opts: ['هَـذَا', 'هَـذِهِ', 'نَحْنُ'], ans: 0, hint: 'وَلَدٌ مُفْرَدٌ مُذَكَّرٌ يَأْخُذُ (هَـذَا).' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَسْتَخْدِمُ (هَـذِهِ) لِلْإِشَارَةِ إِلَى الكَلِمَاتِ المُؤَنَّثَةِ مِثْلَ (زَهْرَةٌ).', ans: true, hint: 'نَعَمْ، زَهْرَةٌ مُؤَنَّثَةٌ وَتَأْخُذُ هَـذِهِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ ضَمِيرَ المُتَكَلِّمِ المُنَاسِبَ: ....... نَلْعَبُ فِي الحَدِيقَةِ.', opts: ['نَحْنُ', 'أَنَا', 'هَـذَا'], ans: 0, hint: 'الفِعْلُ (نَلْعَبُ) يَدُلُّ عَلَى الجَمْعِ فَيَأْخُذُ (نَحْنُ).' },
+          { type: 'match', q: 'صِلْ كُلَّ كَلِمَةٍ بِمَا يُنَاسِبُهَا مِنَ القَوَاعِدِ:', pairs: [['هَـذِهِ', 'فَرَاشَةٌ جَمِيلَةٌ 🦋'], ['هَـذَا', 'قَلَمٌ أَزْرَقُ 🖊️'], ['أَنَا', 'أَقْرَأُ القِصَّةَ 📖']], hint: 'فَرَاشَةٌ تَأْخُذُ هَذِهِ، قَلَمٌ يَأْخُذُ هَذَا، وَأَقْرَأُ تَأْخُذُ أَنَا.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً صَحِيحَةً مَعَ اسْمِ الإِشَارَةِ:', words: ['هَـذِهِ', 'مَدْرَسَتِي', 'الجَمِيلَةُ.'], answer: 'هَـذِهِ مَدْرَسَتِي الجَمِيلَةُ.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: هَـذِهِ مَدْرَسَتِي الجَمِيلَةُ.' },
+          { type: 'mcq', q: 'عِنْدَمَا تُضِيفُ يَاءَ المِلْكِيَّةِ لِكَلِمَةِ (كِتَاب) تُصْبِحُ:', opts: ['كِتَابِي', 'كِتَابَة', 'كُتُب'], ans: 0, hint: 'يَاءُ المِلْكِيَّةِ فِي آخِرِ الكَلِمَةِ تَجْعَلُهَا: كِتَابِي.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (شَجَرَةٌ) تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ (ـة).', ans: true, hint: 'نَعَمْ، التَّاءُ المَرْبُوطَةُ عَلَامَةٌ مِنْ عَلَامَاتِ التَّأْنِيثِ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ الضَّمِيرَ المُنَاسِبَ: ....... أُحِبُّ وَطَنِي مِصْرَ.', opts: ['أَنَا', 'نَحْنُ', 'هَـذِهِ'], ans: 0, hint: 'أَتَحَدَّثُ عَنْ نَفْسِي وَحْدِي: أَنَا.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً جَمْعِيَّةً صَحِيحَةً:', words: ['نَحْنُ', 'نَتَعَاوَنُ', 'فِي', 'الفَصْلِ.'], answer: 'نَحْنُ نَتَعَاوَنُ فِي الفَصْلِ.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: نَحْنُ نَتَعَاوَنُ فِي الفَصْلِ.' },
+          { type: 'mcq', q: 'أَكْمِلْ بِاسْمِ الإِشَارَةِ المُنَاسِبِ: ....... عُصْفُورٌ صَغِيرٌ.', opts: ['هَـذَا', 'هَـذِهِ', 'نَحْنُ'], ans: 0, hint: 'عُصْفُورٌ مُفْرَدٌ مُذَكَّرٌ يَأْخُذُ: هَـذَا.' },
+          { type: 'mcq', q: 'أَكْمِلْ بِاسْمِ الإِشَارَةِ المُنَاسِبِ: ....... بِنْتٌ ذَكِيَّةٌ.', opts: ['هَـذِهِ', 'هَـذَا', 'أَنَا'], ans: 0, hint: 'بِنْتٌ مُفْرَدٌ مُؤَنَّثٌ يَأْخُذُ: هَـذِهِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَقُولُ (نَحْنُ نَرْسُمُ) لِأَنَّ الفِعْلَ يَدُلُّ عَلَى الجَمْعِ.', ans: true, hint: 'صَحِيحٌ! نَحْنُ مَعَ الفِعْلِ المَبْدُوءِ بِالنُّونِ: نَحْنُ نَرْسُمُ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ (قَلَمِي) بِيَاءِ المِلْكِيَّةِ:', opts: ['قَلَمِي ✏️', 'قَلَمٌ', 'أَقْلَامٌ'], ans: 0, hint: 'قَلَمِي تَدُلُّ عَلَى أَنَّ القَلَمَ لِي أَنَا.' },
+          { type: 'match', q: 'صِلْ كُلَّ كَلِمَةٍ بِنَوْعِهَا:', pairs: [['مَعْلَمَةٌ', 'تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ'], ['بَيْتِي', 'تَتَّصِلُ بِيَاءِ المِلْكِيَّةِ'], ['نَحْنُ', 'ضَمِيرُ مُتَكَلِّمٍ لِلْجَمْعِ']], hint: 'مَعْلَمَةٌ بِتَاءٍ مَرْبُوطَةٍ، بَيْتِي بِيَاءِ مِلْكِيَّةٍ، وَنَحْنُ لِلْجَمْعِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً مَعَ (أَنَا):', words: ['أَنَا', 'أَكْتُبُ', 'دَرْسِي.'], answer: 'أَنَا أَكْتُبُ دَرْسِي.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: أَنَا أَكْتُبُ دَرْسِي.' },
+          { type: 'mcq', q: 'أَيُّ كَلِمَةٍ مِنَ الكَلِمَاتِ التَّالِيَةِ تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ؟', opts: ['قِطَّةٌ 🐱', 'كِتَابٌ 📘', 'قَلَمٌ ✏️'], ans: 0, hint: 'كَلِمَةُ (قِطَّةٌ) تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَسْتَخْدِمُ (هَـذَا) مَعَ الكَلِمَةِ المُؤَنَّثَةِ (شَمْسٌ).', ans: false, hint: 'خَطَأَ! نَقُولُ: هَـذِهِ شَمْسٌ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ الإِشَارَةِ لِلْمُفْرَدِ المُؤَنَّثِ:', opts: ['هَـذِهِ', 'هَـذَا', 'أَنَا'], ans: 0, hint: 'هَـذِهِ تُسْتَخْدَمُ لِلْمُفْرَدِ المُؤَنَّثِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً بِاسْمِ الإِشَارَةِ (هَـذَا):', words: ['هَـذَا', 'أَسَدٌ', 'شُجَاعٌ.'], answer: 'هَـذَا أَسَدٌ شُجَاعٌ.', hint: 'الجُمْلَةُ الصَّحِيحَةُ: هَـذَا أَسَدٌ شُجَاعٌ.' },
+          { type: 'mcq', q: 'إِذَا كَانَتِ الحَقِيبَةُ لَكَ أَنْتَ، تَقُولُ:', opts: ['حَقِيبَتِي 🎒', 'حَقِيبَةٌ', 'حَقَائِبُ'], ans: 0, hint: 'نُضِيفُ يَاءَ المِلْكِيَّةِ فَنَقُولُ: حَقِيبَتِي.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: كَلِمَةُ (أَنَا) ضَمِيرُ مُتَكَلِّمٍ لِلْمُفْرَدِ المُذَكَّرِ وَالمُؤَنَّثِ.', ans: true, hint: 'نَعَمْ، يَقُولُهَا الوَلَدُ وَتَقُولُهَا البِنْتُ عِنْدَ الحَدِيثِ عَنْ نَفْسِهِمَا.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ (مَاءِي):', opts: ['مَاءِي 💧', 'مَاءٌ', 'نَهْرٌ'], ans: 0, hint: 'مَاءِي تَدُلُّ عَلَى المِلْكِيَّةِ.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'religion_2026',
+    title: 'التربية الدينية (منهج ٢٠٢٦)',
+    sub: 'الله الخالق، سورة الفاتحة، الوضوء، والأخلاق الحميدة',
+    color: '#0d9488',
+    icon: '🕌',
+    lessons: [
+      {
+        id: 'rel_u1_faith',
+        title: 'المحور الأول: الله الخالق وسورة الفاتحة وأركان الإسلام',
+        sub: 'أسماء الله الحسنى، أم القرآن، وأركان الإسلام الخمسة',
+        icon: '🌟',
+        scenes: [
+          { text: 'اللَّهُ هُوَ الخَالِقُ العَظِيمُ الَّذِي خَلَقَ السَّمَاءَ وَالأَرْضَ وَالشَّمْسَ وَالقَمَرَ! وَهُوَ الرَّحْمَنُ السَّمِيعُ البَصِيرُ الَّذِي يَرْعَانَا وَيُحِبُّنَا!' },
+          { text: 'وَفِي كُلِّ صَلَاةٍ نَقْرَأُ سُورَةَ الفَاتِحَةِ الجَمِيلَةَ وَعَدَدُ آيَاتِهَا سَبْعُ آيَاتٍ! وَأَرْكَانُ الإِسْلَامِ خَمْسَةٌ: الشَّهَادَتَانِ، وَإِقَامُ الصَّلَاةِ، وَإِيتَاءُ الزَّكَاةِ، وَصَوْمُ رَمَضَانَ، وَحَجُّ البَيْتِ!' },
+          { text: 'هَيَّا بِنَا نُجِيبْ عَنْ أَسْئِلَةِ الإِيمَانِ وَالنُّورِ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'كَمْ عَدَدُ آيَاتِ سُورَةِ الفَاتِحَةِ (أُمِّ القُرْآنِ)؟', opts: ['٧ آيَاتٍ', '٥ آيَاتٍ', '٣ آيَاتٍ'], ans: 0, hint: 'سُورَةُ الفَاتِحَةِ عَدَدُ آيَاتِهَا ٧ آيَاتٍ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: اللَّهُ تَعَالَى هُوَ الخَالِقُ الوَاحِدُ الَّذِي خَلَقَ الإِنْسَانَ وَالكَوْنَ كُلَّهُ.', ans: true, hint: 'نَعَمْ، اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ هُوَ خَالِقُ كُلِّ شَيْءٍ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ عَدَدَ أَرْكَانِ الإِسْلَامِ:', opts: ['٥ أَرْكَانٍ', '٣ أَرْكَانٍ', '٤ أَرْكَانٍ'], ans: 0, hint: 'أَرْكَانُ الإِسْلَامِ خَمْسَةٌ.' },
+          { type: 'match', q: 'صِلْ كُلَّ اسْمٍ مِنْ أَسْمَاءِ اللَّهِ الحُسْنَى بِمَعْنَاهُ الجَمِيلِ:', pairs: [['الخَالِقُ', 'الَّذِي أَوْجَدَ كُلَّ شَيْءٍ مِنَ العَدَمِ'], ['السَّمِيعُ', 'الَّذِي يَسْمَعُ جَمِيعَ الأَصْوَاتِ وَالدُّعَاءَ'], ['البَصِيرُ', 'الَّذِي يَرَى كُلَّ شَيْءٍ وَلَا يَخْفَى عَلَيْهِ شَيْءٌ']], hint: 'الخَالِقُ أَوْجَدَ الكَوْنَ، السَّمِيعُ يَسْمَعُنَا، وَالبَصِيرُ يَرَانَا.' },
+          { type: 'order', q: 'رَتِّبْ أَوَّلَ ثَلَاثِ آيَاتٍ مِنْ سُورَةِ الفَاتِحَةِ:', words: ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', 'الرَّحْمَٰنِ الرَّحِيمِ'], answer: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ', hint: 'ابْدَأْ بِالبَسْمَلَةِ ثُمَّ الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ ثُمَّ الرَّحْمَنِ الرَّحِيمِ.' },
+          { type: 'mcq', q: 'مَا تَحِيَّةُ الإِسْلَامِ المُبَارَكَةُ عِنْدَمَا نُسَلِّمُ عَلَى الآخَرِينَ؟', opts: ['السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ', 'صَبَاحُ الخَيْرِ فَقَطْ', 'أَهْلًا'], ans: 0, hint: 'تَحِيَّةُ الإِسْلَامِ هِيَ: السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: عَدَدُ الصَّلَوَاتِ المَفْرُوضَةِ فِي اليَوْمِ وَاللَّيْلَةِ خَمْسُ صَلَوَاتٍ.', ans: true, hint: 'نَعَمْ: الفَجْرُ، الظُّهْرُ، العَصْرُ، المَغْرِبُ، وَالعِشَاءُ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ أَوَّلِ صَلَاةٍ نُصَلِّيهَا فِي الصَّبَاحِ البَاكِرِ:', opts: ['صَلَاةُ الفَجْرِ', 'صَلَاةُ العِشَاءِ', 'صَلَاةُ المَغْرِبِ'], ans: 0, hint: 'أَوَّلُ صَلَاةٍ فِي اليَوْمِ هِيَ صَلَاةُ الفَجْرِ.' },
+          { type: 'order', q: 'رَتِّبْ أَرْكَانَ الإِسْلَامِ الثَّلَاثَةَ الأُولَى:', words: ['الشَّهَادَتَانِ', 'إِقَامُ الصَّلَاةِ', 'إِيتَاءُ الزَّكَاةِ'], answer: 'الشَّهَادَتَانِ إِقَامُ الصَّلَاةِ إِيتَاءُ الزَّكَاةِ', hint: 'التَّرْتِيبُ: الشَّهَادَتَانِ، ثُمَّ إِقَامُ الصَّلَاةِ، ثُمَّ إِيتَاءُ الزَّكَاةِ.' },
+          { type: 'mcq', q: 'مَنْ هُوَ نَبِيُّنَا وَخَاتَمُ الأَنْبِيَاءِ وَالمُرْسَلِينَ؟', opts: ['سَيِّدُنَا مُحَمَّدٌ ﷺ', 'سَيِّدُنَا نُوحٌ', 'سَيِّدُنَا مُوسَى'], ans: 0, hint: 'نَبِيُّنَا هُوَ سَيِّدُنَا مُحَمَّدٌ ﷺ.' },
+          { type: 'mcq', q: 'فِي أَيِّ شَهْرٍ مُبَارَكٍ يَصُومُ المُسْلِمُونَ؟', opts: ['شَهْرُ رَمَضَانَ', 'شَهْرُ شَوَّالٍ', 'شَهْرُ مُحَرَّمٍ'], ans: 0, hint: 'صَوْمُ رَمَضَانَ رُكْنٌ مِنْ أَرْكَانِ الإِسْلَامِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَقْرَأُ سُورَةَ الفَاتِحَةِ فِي كُلِّ رَكْعَةٍ مِنَ الصَّلَاةِ.', ans: true, hint: 'صَحِيحٌ! الفَاتِحَةُ رُكْنٌ فِي كُلِّ رَكْعَةٍ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ كِتَابِنَا المُقَدَّسِ:', opts: ['القُرْآنُ الكَرِيمُ 📖', 'التَّوْرَاةُ', 'الإِنْجِيلُ'], ans: 0, hint: 'كِتَابُنَا المُقَدَّسُ هُوَ القُرْآنُ الكَرِيمُ.' },
+          { type: 'match', q: 'صِلْ كُلَّ صَلَاةٍ بِوَقْتِهَا المَعْرُوفِ:', pairs: [['صَلَاةُ الفَجْرِ', 'فِي الصَّبَاحِ البَاكِرِ'], ['صَلَاةُ المَغْرِبِ', 'بَعْدَ غُرُوبِ الشَّمْسِ'], ['صَلَاةُ العِشَاءِ', 'فِي اللَّيْلِ']], hint: 'الفَجْرُ فِي الصَّبَاحِ، المَغْرِبُ بَعْدَ الغُرُوبِ، وَالعِشَاءُ فِي اللَّيْلِ.' },
+          { type: 'order', q: 'رَتِّبْ كَلِمَاتِ (إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ):', words: ['إِيَّاكَ نَعْبُدُ', 'وَإِيَّاكَ نَسْتَعِينُ'], answer: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', hint: 'التَّرْتِيبُ الصَّحِيحُ: إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ.' },
+          { type: 'mcq', q: 'مَا مَعْنَى اسْمِ اللَّهِ (الرَّحْمَنُ)؟', opts: ['وَاسِعُ الرَّحْمَةِ بِجَمِيعِ خَلْقِهِ', 'شَدِيدُ الغَضَبِ', 'البَعِيدُ'], ans: 0, hint: 'اللَّهُ الرَّحْمَنُ يَرْحَمُنَا وَيَرْحَمُ كُلَّ المَخْلُوقَاتِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: اللَّهُ خَلَقَ اللَّيْلَ لِلرَّاحَةِ وَالنَّهَارَ لِلْعَمَلِ وَالتَّعَلُّمِ.', ans: true, hint: 'صَحِيحٌ! مِنْ نِعَمِ اللَّهِ تَعَاقُبُ اللَّيْلِ وَالنَّهَارِ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ "الْحَمْدُ لِلَّهِ":', opts: ['الْحَمْدُ لِلَّهِ', 'سُبْحَانَ اللَّهِ', 'أَسْتَغْفِرُ اللَّهَ'], ans: 0, hint: 'هَذَا هُوَ بَالُونُ (الْحَمْدُ لِلَّهِ).' },
+          { type: 'order', q: 'رَتِّبْ كَلِمَاتِ الشَّهَادَةِ الأُولَى:', words: ['أَشْهَدُ أَنْ', 'لَا إِلَهَ', 'إِلَّا اللَّهُ'], answer: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ', hint: 'التَّرْتِيبُ: أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ.' },
+          { type: 'mcq', q: 'مَاذَا نَقُولُ عِنْدَمَا نَرَى نِعْمَةً أَوْ شَيْئًا جَمِيلًا خَلَقَهُ اللَّهُ؟', opts: ['سُبْحَانَ اللَّهِ / مَا شَاءَ اللَّهُ', 'أُفٍّ', 'لَا أَدْرِي'], ans: 0, hint: 'نُسَبِّحُ اللَّهَ وَنَحْمَدُهُ عَلَى نِعَمِهِ الجَمِيلَةِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نَدْعُو اللَّهَ وَحْدَهُ فِي السَّرَّاءِ وَالضَّرَّاءِ.', ans: true, hint: 'نَعَمْ، اللَّهُ قَرِيبٌ مُجِيبُ الدُّعَاءِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ عَدَدَ آيَاتِ الفَاتِحَةِ:', opts: ['٧ آيَاتٍ', '٦ آيَاتٍ', '٨ آيَاتٍ'], ans: 0, hint: 'سُورَةُ الفَاتِحَةِ سَبْعُ آيَاتٍ.' }
+        ]
+      },
+      {
+        id: 'rel_u2_manners',
+        title: 'المحور الثاني: الوضوء، الصدق والأمانة، وآداب المسلم',
+        sub: 'الطهارة والوضوء، آداب الطعام والاستئذان، وسيرة الصحابة',
+        icon: '🤝',
+        scenes: [
+          { text: 'نَتَوَضَّأُ بِالْمَاءِ النَّظِيفِ قَبْلَ الصَّلَاةِ: نَغْسِلُ كَفَّيْنَا، وَنَتَمَضْمَضُ، وَنَسْتَنْشِقُ، وَنَغْسِلُ وُجُوهَنَا وَأَيْدِيَنَا، وَنَمْسَحُ رُؤُوسَنَا، وَنَغْسِلُ أَرْجُلَنَا!' },
+          { text: 'وَنَقُولُ بِسْمِ اللَّهِ قَبْلَ الطَّعَامِ وَنَأْكُلُ بِيَمِينِنَا، وَنَسْتَأْذِنُ قَبْلَ الدُّخُولِ، وَنَقُولُ الصِّدْقَ دَائِمًا وَنَحْفَظُ الأَمَانَةَ!' },
+          { text: 'هَيَّا نَتَنَافَسْ فِي الأَخْلَاقِ الجَمِيلَةِ يَا بَطَلُ!' }
+        ],
+        questions: [
+          { type: 'mcq', q: 'مَاذَا نَقُولُ قَبْلَ أَنْ نَبْدَأَ فِي تَنَاوُلِ الطَّعَامِ؟', opts: ['بِسْمِ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'السَّلَامُ عَلَيْكُمْ'], ans: 0, hint: 'قَبْلَ الطَّعَامِ نَقُولُ: بِسْمِ اللَّهِ، وَبَعْدَهُ نَقُولُ: الْحَمْدُ لِلَّهِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: المُسْلِمُ الصَّادِقُ يَقُولُ الحَقِيقَةَ دَائِمًا وَلَا يَكْذِبُ أَبَدًا.', ans: true, hint: 'نَعَمْ، الصِّدْقُ يَهْدِي إِلَى البِرِّ وَالجَنَّةِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ لَقَبَ سَيِّدِنَا أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُ:', opts: ['الصِّدِّيقُ', 'الفَارُوقُ', 'ذُو النُّورَيْنِ'], ans: 0, hint: 'لُقِّبَ أَبُو بَكْرٍ بِـ الصِّدِّيقِ لِأَنَّهُ صَدَّقَ النَّبِيَّ ﷺ دَائِمًا.' },
+          { type: 'match', q: 'صِلْ كُلَّ أَدَبٍ إِسْلَامِيٍّ بِالمَوْقِفِ المُنَاسِبِ لَهُ:', pairs: [['الاسْتِئْذَانُ', 'أَطْرُقُ البَابَ بِلُطْفٍ قَبْلَ الدُّخُولِ'], ['الأَمَانَةُ', 'أُعِيدُ القَلَمَ الَّذِي اسْتَعَرْتُهُ لِصَدِيقِي'], ['آدَابُ الطَّعَامِ', 'آكُلُ بِيَدِي اليُمْنَى وَمِمَّا يَلِينِي']], hint: 'الاسْتِئْذَانُ بِطَرْقِ البَابِ، الأَمَانَةُ رَدُّ الحُقُوقِ، وَالأَكْلُ بِاليَمِينِ.' },
+          { type: 'order', q: 'رَتِّبْ خُطُوَاتِ الوُضُوءِ الأُولَى بِالتَّرْتِيبِ الصَّحِيحِ:', words: ['غَسْلُ الكَفَّيْنِ', 'المَضْمَضَةُ', 'الاسْتِنْشَاقُ', 'غَسْلُ الوَجْهِ'], answer: 'غَسْلُ الكَفَّيْنِ المَضْمَضَةُ الاسْتِنْشَاقُ غَسْلُ الوَجْهِ', hint: 'نَبْدَأُ بِغَسْلِ الكَفَّيْنِ، ثُمَّ المَضْمَضَةِ، ثُمَّ الاسْتِنْشَاقِ، ثُمَّ غَسْلِ الوَجْهِ.' },
+          { type: 'mcq', q: 'بِأَيِّ يَدٍ نَأْكُلُ وَنَشْرَبُ اقْتِدَاءً بِرَسُولِ اللَّهِ ﷺ؟', opts: ['اليَدُ اليُمْنَى', 'اليَدُ اليُسْرَى', 'بِأَيِّ يَدٍ'], ans: 0, hint: 'قَالَ النَّبِيُّ ﷺ: "يَا غُلَامُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ".' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: مِنْ آدَابِ الاسْتِئْذَانِ أَنْ نَطْرُقَ البَابَ ثَلَاثَ مَرَّاتٍ بِهُدُوءٍ.', ans: true, hint: 'صَحِيحٌ! الاسْتِئْذَانُ ثَلَاثَ مَرَّاتٍ مِنَ الآدَابِ الرَّفِيعَةِ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ اسْمَ أَوَّلِ زَوْجَاتِ النَّبِيِّ ﷺ وَأُمِّ المُؤْمِنِينَ:', opts: ['السَّيِّدَةُ خَدِيجَةُ رَضِيَ اللَّهُ عَنْهَا', 'السَّيِّدَةُ مَرْيَمُ', 'السَّيِّدَةُ آسِيَةُ'], ans: 0, hint: 'السَّيِّدَةُ خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللَّهُ عَنْهَا.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ حَدِيثًا شَرِيفًا عَنِ الكَلِمَةِ الطَّيِّبَةِ:', words: ['الكَلِمَةُ', 'الطَّيِّبَةُ', 'صَدَقَةٌ.'], answer: 'الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ.', hint: 'قَالَ ﷺ: الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ.' },
+          { type: 'mcq', q: 'مَاذَا نَفْعَلُ إِذَا وَجَدْنَا نُقُودًا أَوْ لُعْبَةً مَفْقُودَةً فِي فِنَاءِ المَدْرَسَةِ؟', opts: ['نُسَلِّمُهَا لِلْمُعَلِّمِ أَوِ الإِدَارَةِ بِأَمَانَةٍ', 'نَأْخُذُهَا لِأَنْفُسِنَا', 'نَرْمِيهَا عَلَى الأَرْضِ'], ans: 0, hint: 'الأَمَانَةُ تُوجِبُ عَلَيْنَا رَدَّ الأَشْيَاءِ المَفْقُودَةِ لِأَصْحَابِهَا.' },
+          { type: 'mcq', q: 'مَاذَا نَقُولُ بَعْدَ أَنْ نَنْتَهِيَ مِنَ الطَّعَامِ؟', opts: ['الْحَمْدُ لِلَّهِ', 'بِسْمِ اللَّهِ', 'مَعَ السَّلَامَةِ'], ans: 0, hint: 'بَعْدَ الطَّعَامِ نَقُولُ: الْحَمْدُ لِلَّهِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: الكَذِبُ صِفَةٌ جَمِيلَةٌ يَحِبُّهَا اللَّهُ وَالنَّاسُ.', ans: false, hint: 'خَطَأَ! الكَذِبُ خُلُقٌ سَيِّئٌ وَالصِّدْقُ هُوَ الأَجْمَلُ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ آخِرَ خُطْوَةٍ فِي الوُضُوءِ:', opts: ['غَسْلُ الرِّجْلَيْنِ', 'المَضْمَضَةُ', 'مَسْحُ الرَّأْسِ'], ans: 0, hint: 'نَخْتِمُ الوُضُوءَ بِغَسْلِ الرِّجْلَيْنِ إِلَى الكَعْبَيْنِ.' },
+          { type: 'match', q: 'صِلْ كُلَّ خُلُقٍ بِنَتِيجَتِهِ الطَّيِّبَةِ:', pairs: [['الصِّدْقُ', 'يُحِبُّنَا اللَّهُ وَيَثِقُ بِنَا النَّاسُ'], ['التَّعَاوُنُ', 'نُنْجِزُ الأَعْمَالَ بِسُرْعَةٍ وَمَحَبَّةٍ'], ['الرَّحْمَةُ', 'نَرْفُقُ بِالحَيَوَانِ وَالصِّغَارِ']], hint: 'الصِّدْقُ يَجْلِبُ الثِّقَةَ، التَّعَاوُنُ يُيَسِّرُ العَمَلَ، وَالرَّحْمَةُ تَنْشُرُ الخَيْرَ.' },
+          { type: 'order', q: 'رَتِّبْ خُطُوَاتِ الوُضُوءِ بَعْدَ غَسْلِ الوَجْهِ:', words: ['غَسْلُ اليَدَيْنِ', 'مَسْحُ الرَّأْسِ', 'غَسْلُ الرِّجْلَيْنِ'], answer: 'غَسْلُ اليَدَيْنِ مَسْحُ الرَّأْسِ غَسْلُ الرِّجْلَيْنِ', hint: 'بَعْدَ الوَجْهِ: نَغْسِلُ اليَدَيْنِ، ثُمَّ نَمْسَحُ الرَّأْسَ، ثُمَّ نَغْسِلُ الرِّجْلَيْنِ.' },
+          { type: 'mcq', q: 'إِذَا جَاءَ ضَيْفٌ إِلَى بَيْتِنَا، مَاذَا نَفْعَلُ؟', opts: ['نَسْتَقْبِلُهُ بِبَشَاشَةٍ وَتَرْحِيبٍ وَإِكْرَامٍ', 'نَتَجَاهَلُهُ', 'نُغْلِقُ البَابَ فِي وَجْهِهِ'], ans: 0, hint: 'إِكْرَامُ الضَّيْفِ مِنْ آدَابِ الإِسْلَامِ الكَرِيمَةِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: نُسْرِفُ فِي المَاءِ أَثْنَاءَ الوُضُوءِ وَنَفْتَحُ الحَنَفِيَّةَ عَلَى الآخِرِ.', ans: false, hint: 'خَطَأَ! نَقْتَصِدُ فِي المَاءِ وَلَا نُسْرِفُ وَلَوْ كُنَّا عَلَى نَهْرٍ جَارٍ.' },
+          { type: 'balloon', q: 'اخْتَرِ البَالُونَ الَّذِي يَحْمِلُ كَلِمَةَ "الأَمَانَةُ":', opts: ['الأَمَانَةُ', 'الخِيَانَةُ', 'الغِشُّ'], ans: 0, hint: 'الأَمَانَةُ مِنْ أَجْمَلِ الصِّفَاتِ.' },
+          { type: 'order', q: 'رَتِّبِ الكَلِمَاتِ لِتُكَوِّنَ عِبَارَةً عَنْ حُبِّ الوَالِدَيْنِ:', words: ['أُطِيعُ', 'أَبِي', 'وَأُمِّي', 'بِحُبٍّ.'], answer: 'أُطِيعُ أَبِي وَأُمِّي بِحُبٍّ.', hint: 'بِرُّ الوَالِدَيْنِ وَطَاعَتُهُمَا بِمَحَبَّةٍ وَاحْتِرَامٍ.' },
+          { type: 'mcq', q: 'مَاذَا نَقُولُ عِنْدَمَا نُخْطِئُ فِي حَقِّ أَحَدٍ؟', opts: ['أَعْتَذِرُ بِصِدْقٍ وَأَسْتَغْفِرُ اللَّهَ', 'أُصِرُّ عَلَى الخَطَأِ', 'أَهْرُبُ'], ans: 0, hint: 'الِاعْتِذَارُ الصَّادِقُ مِنْ شِجَاعَةِ الأَبْطَالِ.' },
+          { type: 'tf', q: 'صَحَّ أَمْ خَطَأَ: رَسُولُنَا مُحَمَّدٌ ﷺ كَانَ يُلَقَّبُ بِالصَّادِقِ الأَمِينِ.', ans: true, hint: 'نَعَمْ، عُرِفَ النَّبِيُ ﷺ بِالصِّدْقِ وَالأَمَانَةِ حَتَّى قَبْلَ البَعْثَةِ.' },
+          { type: 'balloon', q: 'أَمْسِكِ البَالُونَ الَّذِي يَحْمِلُ تَحِيَّةَ المَسَاءِ الطَّيِّبَةِ:', opts: ['مَسَاءُ الخَيْرِ', 'لَيْلَةٌ سَعِيدَةٌ', 'صَبَاحُ النُّورِ'], ans: 0, hint: 'هَذَا بَالُونُ (مَسَاءُ الخَيْرِ).' }
+        ]
+      }
+    ]
+  }
+];
+
+const CURRICULUM = RAW_CURRICULUM.map(sub => ({
+  ...sub,
+  lessons: sub.lessons.map(ls => ({
+    ...ls,
+    questions: ls.questions.slice(0, 22)
+  }))
+}));
+
+let state = {
+  coins: Number(localStorage.getItem('dad_g1_2026_coins') || 20),
+  heroName: localStorage.getItem('dad_g1_2026_name') || 'البطل الشجاع',
+  gender: localStorage.getItem('dad_g1_2026_gender') || 'boy',
+  photo: localStorage.getItem('dad_g1_2026_photo') || '',
+  apiKey: localStorage.getItem('dad_g1_2026_apikey') || '',
+  seenQuestions: JSON.parse(localStorage.getItem('dad_g1_2026_seen_q') || '{}'),
+  stats: JSON.parse(localStorage.getItem('dad_g1_2026_stats') || '{}'),
+  currentSubject: CURRICULUM[0],
+  currentLesson: CURRICULUM[0].lessons[0],
+  currentScreen: 'homeScreen',
+  sceneIdx: 0,
+  qList: [],
+  qIdx: 0,
+  animId: null,
+  playerX: 230,
+  targetPlayerX: 230
+};
+
+let avatarImg = null;
+if (state.photo) {
+  avatarImg = new Image();
+  avatarImg.src = state.photo;
+}
+
+function saveState() {
+  localStorage.setItem('dad_g1_2026_coins', state.coins);
+  localStorage.setItem('dad_g1_2026_name', state.heroName);
+  localStorage.setItem('dad_g1_2026_gender', state.gender);
+  localStorage.setItem('dad_g1_2026_seen_q', JSON.stringify(state.seenQuestions));
+  localStorage.setItem('dad_g1_2026_stats', JSON.stringify(state.stats));
+  document.getElementById('coinsCount').textContent = state.coins;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+function setVoiceBadge(active) {
+  const pill = document.getElementById('voiceIndicator');
+  if (!pill) return;
+  pill.classList.toggle('speaking', active);
+  pill.textContent = active ? '🔊 يتحدث الآن...' : '🔈 جاهز للقراءة';
+}
+
+// صوت طفل مرح وواضح باللغة العربية الفصحى
+function speakChildVoice(txt) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = txt.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '');
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = 'ar-SA';
+    utter.pitch = 1.48;
+    utter.rate = 0.94;
+    utter.onstart = () => setVoiceBadge(true);
+    utter.onend = () => setVoiceBadge(false);
+    utter.onerror = () => setVoiceBadge(false);
+    const voices = window.speechSynthesis.getVoices();
+    const arVoice = voices.find(v => /ar/i.test(v.lang) && /female|zira|salma|hoda|laila|sana|child/i.test(v.name))
+                 || voices.find(v => /ar/i.test(v.lang));
+    if (arVoice) utter.voice = arVoice;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    setVoiceBadge(false);
+  }
+}
+
+if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => {};
+}
+
+function switchScreen(id) {
+  cancelAnimationFrame(state.animId);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  setVoiceBadge(false);
+  state.currentScreen = id;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('btnBack').style.display = id === 'homeScreen' ? 'none' : 'inline-flex';
+}
+
+function handleBack() {
+  if (state.currentScreen === 'gameScreen') {
+    switchScreen('storyScreen');
+    renderStoryScene();
+  } else if (state.currentScreen === 'storyScreen') {
+    switchScreen('lessonsScreen');
+    openSubject(state.currentSubject);
+  } else {
+    switchScreen('homeScreen');
+  }
+}
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = '';
+  CURRICULUM.forEach((sub, i) => {
+    const div = document.createElement('div');
+    div.className = 'subject-card';
+    if (i === CURRICULUM.length - 1 && CURRICULUM.length % 2 === 1) {
+      div.style.gridColumn = 'span 2';
+    }
+    div.style.borderColor = sub.color + '55';
+    div.onclick = () => openSubject(sub);
+    div.innerHTML = `
+      <div class="subject-icon" style="background:${sub.color};">${sub.icon}</div>
+      <div class="subject-title">${sub.title}</div>
+      <div class="subject-sub">${sub.sub}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function openSubject(sub) {
+  state.currentSubject = sub;
+  document.getElementById('subHeaderIcon').style.background = sub.color;
+  document.getElementById('subHeaderIcon').textContent = sub.icon;
+  document.getElementById('subHeaderTitle').textContent = sub.title;
+  document.getElementById('subHeaderDesc').textContent = sub.sub;
+
+  const box = document.getElementById('lessonsList');
+  box.innerHTML = '';
+  sub.lessons.forEach(ls => {
+    const done = state.stats[ls.id]?.correct || 0;
+    const div = document.createElement('div');
+    div.className = 'lesson-card';
+    div.onclick = () => openLesson(ls);
+    div.innerHTML = `
+      <div class="lesson-icon" style="background:${sub.color};">${ls.icon}</div>
+      <div class="lesson-info">
+        <div class="lesson-title">${ls.title}</div>
+        <div class="lesson-sub">${ls.sub} • ⭐ النجوم: ${done} | 🎯 ${ls.questions.length} سؤالاً</div>
+      </div>
+      <div style="font-size:22px;">⬅️</div>
+    `;
+    box.appendChild(div);
+  });
+  switchScreen('lessonsScreen');
+}
+
+function updateProfileUI() {
+  document.getElementById('heroNameDisplay').textContent = state.heroName;
+  document.getElementById('coinsCount').textContent = state.coins;
+  const av = document.getElementById('homeAvatar');
+  if (state.photo) {
+    av.innerHTML = `<img src="${state.photo}" alt="avatar" />`;
+  } else {
+    av.textContent = state.gender === 'girl' ? '👧' : '👦';
+  }
+  document.getElementById('aiStatusBadge').textContent = state.apiKey
+    ? '🤖 Gemini AI متصل'
+    : '⚡ ذكاء اصطناعي تلقائي';
+}
+
+function openModal(id) {
+  if (id === 'profileModal') document.getElementById('inputHeroName').value = state.heroName;
+  if (id === 'aiModal') document.getElementById('inputApiKey').value = state.apiKey;
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function setGender(g) {
+  state.gender = g;
+  showToast(g === 'girl' ? 'تم اختيار شخصية البطلة الذكية 👧' : 'تم اختيار شخصية البطل الشجاع 👦');
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    state.photo = ev.target.result;
+    localStorage.setItem('dad_g1_2026_photo', state.photo);
+    avatarImg = new Image();
+    avatarImg.src = state.photo;
+    updateProfileUI();
+    showToast('رائع! أصبحتَ الآن بطل الحكاية 🌟');
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProfile() {
+  const n = document.getElementById('inputHeroName').value.trim();
+  if (n) state.heroName = n;
+  saveState();
+  updateProfileUI();
+  closeModal('profileModal');
+}
+
+function saveApiKey() {
+  state.apiKey = document.getElementById('inputApiKey').value.trim();
+  localStorage.setItem('dad_g1_2026_apikey', state.apiKey);
+  updateProfileUI();
+  closeModal('aiModal');
+  showToast('تم حفظ الإعدادات بنجاح 🤖');
+}
+
+function openParentGate() {
+  let lines = [];
+  CURRICULUM.forEach(sub => {
+    lines.push(`<div style="color:${sub.color};font-weight:900;margin-top:6px;">${sub.icon} ${sub.title}</div>`);
+    sub.lessons.forEach(l => {
+      const s = state.stats[l.id] || { correct: 0, total: 0 };
+      const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+      lines.push(`• ${l.title}: <b>${s.correct}</b> إجابة صحيحة من ${s.total} (${pct}%)`);
+    });
+  });
+  document.getElementById('parentStats').innerHTML = lines.join('<br/>');
+  openModal('parentModal');
+}
+
+function drawCharacter(ctx, x, y, scale, role) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = role === 'kid' ? '#0284c7' : (state.gender === 'girl' ? '#ec4899' : '#f59e0b');
+  ctx.beginPath();
+  ctx.roundRect(-22, 16, 44, 46, 16);
+  ctx.fill();
+
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(0, -8, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#d97706';
+  ctx.stroke();
+
+  if (role === 'hero' && avatarImg && avatarImg.complete) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, -8, 24, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(avatarImg, -24, -32, 48, 48);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(-8, -10, 3.5, 0, Math.PI*2); ctx.arc(8, -10, 3.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -2, 8, 0.1*Math.PI, 0.9*Math.PI); ctx.stroke();
+    if (role === 'kid') {
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(0, -22, 18, Math.PI, 0); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function openLesson(ls) {
+  state.currentLesson = ls;
+  state.sceneIdx = 0;
+  document.getElementById('storyLessonTitle').textContent = ls.title;
+  switchScreen('storyScreen');
+  renderStoryScene();
+}
+
+function renderStoryScene() {
+  const ls = state.currentLesson;
+  const sc = ls.scenes[state.sceneIdx];
+  document.getElementById('storyBubbleText').textContent = sc.text;
+  document.getElementById('sceneCounter').textContent = `المشهد ${state.sceneIdx + 1} من ${ls.scenes.length}`;
+  document.getElementById('btnPrevScene').disabled = state.sceneIdx === 0;
+  document.getElementById('btnNextScene').disabled = state.sceneIdx === ls.scenes.length - 1;
+  speakCurrentScene();
+
+  const canvas = document.getElementById('storyCanvas');
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+  function loop() {
+    t += 0.038;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, '#bae6fd');
+    grad.addColorStop(0.65, '#fef9c3');
+    grad.addColorStop(1, '#86efac');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(65, 48, 25, 0, Math.PI*2); ctx.fill();
+
+    drawCharacter(ctx, 145, 148 + Math.sin(t * 1.4) * 5, 1.08, 'kid');
+    drawCharacter(ctx, 315, 148 + Math.cos(t * 1.4) * 5, 1.08, 'hero');
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 14px Cairo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('صديقُكَ الصغيرُ 🧒', 145, 216);
+    ctx.fillText(state.heroName, 315, 216);
+
+    state.animId = requestAnimationFrame(loop);
+  }
+  cancelAnimationFrame(state.animId);
+  loop();
+}
+
+function speakCurrentScene() {
+  speakChildVoice(state.currentLesson.scenes[state.sceneIdx].text);
+}
+
+function changeScene(delta) {
+  const next = state.sceneIdx + delta;
+  if (next >= 0 && next < state.currentLesson.scenes.length) {
+    state.sceneIdx = next;
+    renderStoryScene();
+  }
+}
+
+// ربط تلقائي بالذكاء الاصطناعي لتوليد أسئلة غير مكررة
+async function fetchAutoAIQuestions(subjectTitle, lessonTitle, existingQs) {
+  if (!state.apiKey) return [];
+  try {
+    const prompt = `أنت مولد أسئلة ذكي للأطفال (6 سنوات - الصف الأول الابتدائي المصري مناهج 2026 الترم الأول لمدارس اللغات). اكتب 6 أسئلة جديدة تماماً وغير مكررة لمادة (${subjectTitle}) درس (${lessonTitle}) بلغة عربية فصحى مبسطة ومرحة للأطفال. أعد JSON فقط مصفوفة عناصرها {"type":"mcq","q":"...","opts":["...","...","..."],"ans":0,"hint":"..."}.`;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    if (Array.isArray(parsed)) {
+      const seenTexts = new Set(existingQs.map(x => x.q));
+      return parsed.filter(item => item && item.q && !seenTexts.has(item.q));
+    }
+  } catch (e) {}
+  return [];
+}
+
+async function startGame() {
+  const ls = state.currentLesson;
+  showToast('نُجهّز لكَ ٢٢ سؤالاً منهجياً متنوعاً لا يتكرر... 🌟');
+
+  let seenArr = state.seenQuestions[ls.id] || [];
+  let combinedPool = [...ls.questions];
+
+  if (state.apiKey) {
+    const freshAI = await fetchAutoAIQuestions(state.currentSubject.title, ls.title, combinedPool);
+    combinedPool = [...freshAI, ...combinedPool];
+  }
+
+  // إذا شاهد الطفل كل الأسئلة المتاحة في هذا الدرس، نبدأ دورة جديدة بترتيب عشوائي مختلف
+  if (seenArr.length >= combinedPool.length) {
+    seenArr = [];
+    state.seenQuestions[ls.id] = [];
+  }
+
+  const seenSet = new Set(seenArr);
+  const unseenShuffled = shuffleArray(combinedPool.filter(q => !seenSet.has(q.q)));
+  const seenShuffled = shuffleArray(combinedPool.filter(q => seenSet.has(q.q)));
+  const ordered = [...unseenShuffled, ...seenShuffled];
+
+  const uniqueMap = new Map();
+  for (const q of ordered) {
+    if (!uniqueMap.has(q.q)) uniqueMap.set(q.q, q);
+  }
+  state.qList = Array.from(uniqueMap.values()).slice(0, 22);
+  state.qIdx = 0;
+
+  switchScreen('gameScreen');
+  renderCurrentQuestion();
+}
+
+function speakQuestion() {
+  const qObj = state.qList[state.qIdx];
+  if (qObj) speakChildVoice(qObj.q);
+}
+
+const TYPE_LABELS = {
+  mcq: '🎯 تحدي الاختيار الذكي',
+  tf: '⚖️ تحدي الصواب والخطأ',
+  balloon: '🎈 تحدي بالونات الذكاء',
+  match: '🔗 تحدي التوصيل السحري',
+  order: '🧩 تحدي الترتيب والبناء'
+};
+
+function markQuestionAsSeen(qText) {
+  const lid = state.currentLesson.id;
+  if (!state.seenQuestions[lid]) state.seenQuestions[lid] = [];
+  if (!state.seenQuestions[lid].includes(qText)) {
+    state.seenQuestions[lid].push(qText);
+    saveState();
+  }
+}
+
+function renderCurrentQuestion() {
+  cancelAnimationFrame(state.animId);
+  const qObj = state.qList[state.qIdx];
+  markQuestionAsSeen(qObj.q);
+
+  document.getElementById('gameLessonBadge').textContent = state.currentLesson.title;
+  document.getElementById('gameProgressBadge').textContent = `السؤال ${state.qIdx + 1} من ${state.qList.length}`;
+  document.getElementById('qTypeBadge').textContent = TYPE_LABELS[qObj.type] || 'تحدي الأبطال';
+  document.getElementById('questionText').textContent = qObj.q;
+  speakQuestion();
+
+  const stage = document.getElementById('interactiveStage');
+  stage.innerHTML = '';
+
+  if (qObj.type === 'mcq') {
+    const grid = document.createElement('div');
+    grid.className = 'options-grid';
+    qObj.opts.forEach((opt, idx) => {
+      const btn = document.createElement('div');
+      btn.className = 'opt-card';
+      btn.innerHTML = `<span>${opt}</span><span>👈</span>`;
+      btn.onclick = () => {
+        if (idx === qObj.ans) {
+          btn.classList.add('correct');
+          recordSuccess();
+        } else {
+          btn.classList.add('wrong');
+          recordMistake(qObj.hint);
+        }
+      };
+      grid.appendChild(btn);
+    });
+    stage.appendChild(grid);
+  }
+  else if (qObj.type === 'tf') {
+    const grid = document.createElement('div');
+    grid.className = 'tf-grid';
+    const yesBtn = document.createElement('button');
+    yesBtn.className = 'tf-btn tf-yes';
+    yesBtn.innerHTML = '✅ صَـحّ';
+    yesBtn.onclick = () => qObj.ans === true ? recordSuccess() : recordMistake(qObj.hint);
+
+    const noBtn = document.createElement('button');
+    noBtn.className = 'tf-btn tf-no';
+    noBtn.innerHTML = '❌ خَـطَأ';
+    noBtn.onclick = () => qObj.ans === false ? recordSuccess() : recordMistake(qObj.hint);
+
+    grid.appendChild(yesBtn);
+    grid.appendChild(noBtn);
+    stage.appendChild(grid);
+  }
+  else if (qObj.type === 'match') {
+    const container = document.createElement('div');
+    container.className = 'match-container';
+    const leftCol = document.createElement('div');
+    leftCol.className = 'match-col';
+    const rightCol = document.createElement('div');
+    rightCol.className = 'match-col';
+
+    let selectedLeft = null;
+    let matchedCount = 0;
+    const rightItems = shuffleArray(qObj.pairs.map((p, idx) => ({ text: p[1], idx })));
+
+    qObj.pairs.forEach((pair, idx) => {
+      const lBtn = document.createElement('div');
+      lBtn.className = 'match-item';
+      lBtn.textContent = pair[0];
+      lBtn.onclick = () => {
+        document.querySelectorAll('.match-col:first-child .match-item').forEach(el => el.classList.remove('selected'));
+        lBtn.classList.add('selected');
+        selectedLeft = { idx, el: lBtn };
+      };
+      leftCol.appendChild(lBtn);
+    });
+
+    rightItems.forEach(item => {
+      const rBtn = document.createElement('div');
+      rBtn.className = 'match-item';
+      rBtn.textContent = item.text;
+      rBtn.onclick = () => {
+        if (!selectedLeft) {
+          showToast('اختر بطاقة من العمود الأيمن أولاً يا بطل 👆');
+          return;
+        }
+        if (selectedLeft.idx === item.idx) {
+          selectedLeft.el.classList.remove('selected');
+          selectedLeft.el.classList.add('matched');
+          rBtn.classList.add('matched');
+          selectedLeft = null;
+          matchedCount++;
+          showToast('توصيلٌ رائع! أكمل البقية 🌟');
+          if (matchedCount === qObj.pairs.length) {
+            recordSuccess();
+          }
+        } else {
+          recordMistake(qObj.hint);
+        }
+      };
+      rightCol.appendChild(rBtn);
+    });
+
+    container.appendChild(leftCol);
+    container.appendChild(rightCol);
+    stage.appendChild(container);
+  }
+  else if (qObj.type === 'order') {
+    let chosen = [];
+    const shuffled = shuffleArray(qObj.words);
+    const slots = document.createElement('div');
+    slots.className = 'order-slots';
+    slots.textContent = 'اضغط على البطاقات بالأسفل لترتيبها هنا...';
+
+    const bank = document.createElement('div');
+    bank.className = 'word-bank';
+
+    shuffled.forEach(w => {
+      const chip = document.createElement('button');
+      chip.className = 'word-chip';
+      chip.textContent = w;
+      chip.onclick = () => {
+        if (chosen.length === 0) slots.innerHTML = '';
+        chosen.push(w);
+        chip.classList.add('used');
+        const placed = document.createElement('span');
+        placed.className = 'word-chip';
+        placed.style.background = '#e0f2fe';
+        placed.style.borderColor = '#0284c7';
+        placed.style.color = '#0369a1';
+        placed.textContent = w;
+        slots.appendChild(placed);
+      };
+      bank.appendChild(chip);
+    });
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;margin-top:12px;';
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'btn-3d btn-ghost';
+    resetBtn.style.flex = '1';
+    resetBtn.textContent = '🔄 إعادة المحاولة';
+    resetBtn.onclick = () => renderCurrentQuestion();
+
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn-3d btn-green';
+    checkBtn.style.flex = '2';
+    checkBtn.textContent = '✅ تحقّق من الترتيب';
+    checkBtn.onclick = () => {
+      if (chosen.join(' ') === qObj.answer) {
+        recordSuccess();
+      } else {
+        recordMistake(qObj.hint);
+      }
+    };
+
+    actions.appendChild(resetBtn);
+    actions.appendChild(checkBtn);
+    stage.appendChild(slots);
+    stage.appendChild(bank);
+    stage.appendChild(actions);
+  }
+  else if (qObj.type === 'balloon') {
+    const box = document.createElement('div');
+    box.className = 'canvas-box';
+    const canvas = document.createElement('canvas');
+    canvas.width = 460;
+    canvas.height = 330;
+    box.appendChild(canvas);
+    stage.appendChild(box);
+
+    const ctx = canvas.getContext('2d');
+    const positions = [92, 230, 368];
+    const targets = qObj.opts.map((opt, idx) => ({
+      text: opt, idx, baseX: positions[idx], baseY: 120 + (idx % 2) * 26, phase: idx * 1.4, x: positions[idx], y: 120
+    }));
+
+    let t = 0;
+    function loop() {
+      t += 0.022;
+      state.playerX += (state.targetPlayerX - state.playerX) * 0.14;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      g.addColorStop(0, '#0ea5e9'); g.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const colors = ['#f59e0b', '#10b981', '#ec4899'];
+      targets.forEach((tg, i) => {
+        tg.x = tg.baseX + Math.sin(t + tg.phase) * 7;
+        tg.y = tg.baseY + Math.cos(t * 0.9 + tg.phase) * 7;
+
+        ctx.save();
+        // خيط البالون
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(tg.x, tg.y + 38);
+        ctx.quadraticCurveTo(tg.x + Math.sin(t * 2 + i) * 6, tg.y + 56, tg.x, tg.y + 74);
+        ctx.stroke();
+
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+        ctx.beginPath();
+        ctx.roundRect(tg.x - 66, tg.y - 40, 132, 78, 24);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        const fontSize = tg.text.length > 14 ? 13 : (tg.text.length > 9 ? 15 : 17);
+        ctx.font = `bold ${fontSize}px Cairo, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`🎈 ${tg.text}`, tg.x, tg.y + 6);
+        ctx.restore();
+      });
+
+      drawCharacter(ctx, state.playerX, 272 + Math.sin(t * 1.4) * 4, 1.05, 'hero');
+      state.animId = requestAnimationFrame(loop);
+    }
+    loop();
+
+    canvas.addEventListener('pointerdown', e => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+      for (const tg of targets) {
+        if (cx >= tg.x - 72 && cx <= tg.x + 72 && cy >= tg.y - 46 && cy <= tg.y + 52) {
+          state.targetPlayerX = tg.x;
+          if (tg.idx === qObj.ans) recordSuccess();
+          else recordMistake(qObj.hint);
+          break;
+        }
+      }
+    });
+  }
+}
+
+function recordSuccess() {
+  const lid = state.currentLesson.id;
+  if (!state.stats[lid]) state.stats[lid] = { correct: 0, total: 0 };
+  state.stats[lid].total += 1;
+  state.stats[lid].correct += 1;
+  state.coins += 10;
+  saveState();
+  showToast('🌟 أَحْسَنْتَ يَا بَطَلُ! إِجَابَةٌ صَحِيحَةٌ وَعَشَرَةُ نُجُومٍ جَدِيدَةٍ!');
+  speakChildVoice('أحسنت يا بطل! إجابة صحيحة');
+
+  state.qIdx += 1;
+  if (state.qIdx < state.qList.length) {
+    setTimeout(renderCurrentQuestion, 850);
+  } else {
+    setTimeout(() => {
+      showToast('🏆 إِنْجَازٌ عَظِيمٌ! أَتْمَمْتَ كُلَّ التَّحَدِّيَاتِ بِنَجَاحٍ!');
+      openSubject(state.currentSubject);
+    }, 1000);
+  }
+}
+
+function recordMistake(hint) {
+  const lid = state.currentLesson.id;
+  if (!state.stats[lid]) state.stats[lid] = { correct: 0, total: 0 };
+  state.stats[lid].total += 1;
+  saveState();
+  showToast(`💡 تَلْمِيحُ صَدِيقِكَ: ${hint}`);
+  speakChildVoice(hint);
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+updateProfileUI();
+renderSubjects();
+</script>
+</body>
+</html>
