@@ -1,0 +1,21 @@
+{
+  "name": "مغامرو الصف الأول الابتدائي لغات - مناهج ٢٠٢٦",
+  "short_name": "أولى لغات ٢٠٢٦",
+  "description": "لعبة تعليمية بصوت طفل و٢٢ سؤالاً متنوعاً غير مكرر لمناهج الصف الأول الابتدائي الترم الأول ٢٠٢٦ لمدارس اللغات",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0284c7",
+  "theme_color": "#0284c7",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
